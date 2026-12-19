@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- ZFCX DronCentinela · SEO, OpenGraph, Twitter Card & Manifest -->
+  <title>ZFCX DronCentinela – Alerta Temprana Aérea 3D</title>
+  <meta name="description" content="Protección civil y táctica con domo radar 3D, motor estocástico en tiempo real y alertas de emergencia ante drones cercanos." />
+  <meta name="theme-color" content="#06080D" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/icon-droncentinela.jpg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="ZFCX DronCentinela" />
+  <meta property="og:url" content="https://droncentinela.zfcxengine.com/" />
+  <meta property="og:title" content="ZFCX DronCentinela – Alerta Temprana Aérea 3D" />
+  <meta property="og:description" content="Protección civil y táctica con domo radar 3D, motor estocástico en tiempo real y alertas de emergencia ante drones cercanos." />
+  <meta property="og:image" content="https://droncentinela.zfcxengine.com/og-droncentinela.jpg" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZFCX DronCentinela – Alerta Temprana Aérea 3D" />
+  <meta name="twitter:description" content="Protección civil y táctica con domo radar 3D, motor estocástico en tiempo real y alertas de emergencia ante drones cercanos." />
+  <meta name="twitter:image" content="https://droncentinela.zfcxengine.com/og-droncentinela.jpg" />
+  <style>
+    :root{--bg:#0a0a0b;--bg2:#121214;--card:#151518;--line:#2a2a2f;--red:#e53935;--red2:#ff6b6b;--amber:#f6a623;--green:#32c36c;--txt:#f4f4f4;--muted:#a7a7ad;--glow:rgba(229,57,53,.25)}
+    *{box-sizing:border-box} html,body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#2a1212 0%,#0a0a0b 55%,#070708 100%);color:var(--txt);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100%}
+    body{padding:16px 14px 28px}
+    .wrap{max-width:980px;margin:0 auto}
+    .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+    .brand{font-size:13px;letter-spacing:1.8px;color:#f0d6d6;text-transform:uppercase}
+    .brand b{color:#fff;font-size:18px;display:block;letter-spacing:2.4px;margin-bottom:4px}
+    .topRight{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .pill{position:absolute;top:14px;right:14px;z-index:5;padding:4px 2px;font-weight:900;font-size:14px;letter-spacing:2.2px;text-transform:uppercase;white-space:nowrap;background:transparent;border:none;pointer-events:none;
+      text-shadow:0 0 18px currentColor,0 0 2px currentColor;
+      -webkit-font-smoothing:antialiased;
+    }
+    .pill::before{content:"";position:absolute;top:-2px;right:-2px;width:120px;height:2px;background:linear-gradient(90deg,transparent,currentColor);opacity:.55;filter:blur(.2px);}
+    .pill::after{content:"";position:absolute;inset:-6px -10px; background:linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.0) 35%, rgba(255,255,255,.28) 50%, rgba(255,255,255,0.0) 65%, transparent 100%);
+      transform:translateX(-140%); mix-blend-mode:screen; opacity:.55; animation:radarSweepText 3.6s linear infinite; pointer-events:none;}
+    @keyframes radarSweepText{0%{transform:translateX(-140%)} 100%{transform:translateX(160%)}}
+    .pill.verde{color:#7CFFB2;text-shadow:0 0 14px rgba(124,255,178,.65),0 0 34px rgba(124,255,178,.25),0 1px 0 rgba(0,0,0,.8)}
+    .pill.amarillo{color:#FFD36A;text-shadow:0 0 14px rgba(255,211,106,.7),0 0 34px rgba(255,211,106,.28),0 1px 0 rgba(0,0,0,.8)}
+    .pill.rojo{color:#FF6A6A;text-shadow:0 0 16px rgba(255,106,106,.85),0 0 40px rgba(255,70,70,.35),0 1px 0 rgba(0,0,0,.9); animation:pulseAlert 1.1s ease-in-out infinite}
+    @keyframes pulseAlert{0%,100%{opacity:1; filter:drop-shadow(0 0 0 rgba(255,80,80,0))}50%{opacity:.82; filter:drop-shadow(0 0 10px rgba(255,80,80,.45))}}
+    .modeBtn{background:transparent;color:#cfcfd4;border:1px solid #34343a;padding:8px 14px;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:.6px;transition:all .18s ease}
+    .modeBtn.active{background:linear-gradient(180deg,#2a1717,#1a1212);border-color:#8a3a3a;color:#ffd0d0;box-shadow:0 0 0 1px rgba(229,57,53,.15) inset}
+    .modeGroup{display:flex;gap:6px;background:#121214;border:1px solid #2a2a2f;padding:4px;border-radius:12px}
+    .langSel{background:#121214;color:#e7dada;border:1px solid #34343a;padding:8px 10px;border-radius:10px;font-size:11px;font-weight:700;letter-spacing:.4px;cursor:pointer}
+    .langSel:focus{outline:1px solid #8a3a3a}
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+    @media(max-width:860px){.grid{grid-template-columns:1fr}}
+    .card{background:linear-gradient(180deg,#17171a,#121214);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .hero{padding:14px 14px 10px;position:relative;overflow:hidden}
+    .hero:before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 50% 40%,rgba(229,57,53,.12),transparent 45%);pointer-events:none}
+    .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px}
+    .radarWrap{position:relative;width:min(520px,100%);margin:6px auto 4px;aspect-ratio:1/1}
+    canvas#radar{width:100%;height:100%;display:block;border-radius:50%}
+    .centerLabel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+    .centerLabel .you{font-size:11px;letter-spacing:2px;color:#ffd7d7;font-weight:800;margin-top:2px}
+    .centerLabel .sub{font-size:10px;color:#c9a0a0}
+    .legend{display:flex;justify-content:center;gap:14px;color:#bbb;font-size:12px;margin-top:8px;flex-wrap:wrap}
+    .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+    .stat{background:#101012;border:1px solid #2a2a2e;border-radius:14px;padding:12px;text-align:center}
+    .stat .v{font-size:24px;font-weight:800;margin-top:6px}
+    .stat .u{font-size:11px;color:var(--muted);margin-left:4px}
+    .bigMsg{margin-top:12px;padding:14px;border-radius:14px;background:#1b1b1e;border:1px solid #333;font-size:16px;line-height:1.45;min-height:56px}
+    .bigMsg strong{color:#fff}
+    .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    button.action{background:linear-gradient(180deg,#e53935,#c62828);color:#fff;border:none;padding:14px 12px;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(229,57,53,.25)}
+    button.action:active{transform:translateY(1px)}
+    button.ghost{background:#232326;color:#fff;border:1px solid #3a3a3f;padding:12px 12px;border-radius:14px;font-size:14px;font-weight:700;cursor:pointer}
+    .list{margin-top:10px;max-height:280px;overflow:auto}
+    .ev{padding:10px 0;border-bottom:1px solid #242428;font-size:13px;color:#ddd}
+    .ev .t{color:#8f8f96;font-size:11px}
+    .meter{height:10px;background:#232327;border-radius:999px;overflow:hidden;margin-top:8px;border:1px solid #333}
+    .meter > i{display:block;height:100%;width:2%;background:linear-gradient(90deg,#43c86f,#f6a623,#e53935)}
+    .note{font-size:12px;color:#9a9aa1;line-height:1.5;margin-top:10px}
+    .footer{margin-top:8px;text-align:center;font-size:11px;color:#777;letter-spacing:.5px}
+    .emg{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#3a0d0d,#0a0a0b 70%);display:none;z-index:20;padding:20px 16px;align-items:center;justify-content:center}
+    .emg.show{display:flex}
+    .emgBox{max-width:520px;width:100%;text-align:center}
+    .emgTitle{font-size:14px;letter-spacing:2px;color:#ff8a80;text-transform:uppercase;margin-bottom:8px}
+    .emgMain{font-size:34px;font-weight:900;line-height:1.1;margin:8px 0}
+    .emgArrow{width:180px;height:180px;margin:14px auto;display:block;filter:drop-shadow(0 0 18px rgba(255,82,82,.6))}
+    .emgGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0}
+    .emgK{font-size:11px;color:#d7b0b0;text-transform:uppercase}.emgV{font-size:28px;font-weight:800;margin-top:4px}
+    .emgAction{background:#fff;color:#111;border-radius:14px;padding:16px;font-size:20px;font-weight:900;margin:14px 0}
+    .emgSmall{font-size:12px;color:#d0b8b8;line-height:1.5}
+    .toggleRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+    .chip{background:#232326;border:1px solid #3a3a3f;color:#fff;padding:8px 10px;border-radius:999px;font-size:12px}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:flex-end;justify-content:center;padding:16px;z-index:10}
+    .modal .box{background:#141416;border:1px solid #3a2a2a;border-radius:20px;max-width:760px;width:100%;padding:18px;max-height:88vh;overflow:auto}
+    .modal h3{margin:0 0 8px;font-size:20px}.modal p,.modal li{color:#d7d7db;line-height:1.55;font-size:14px}
+    .modal ul{padding-left:18px}
+    .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .ok{background:#1f8f55}.no{background:#333}
+    .volRow{display:flex;align-items:center;gap:10px;margin-top:10px}
+    input[type=range]{width:100%;accent-color:#e53935}
+    .small{font-size:12px;color:#bdbdc2}
+    .profileWrap{margin-top:10px;background:#0f0f11;border:1px solid #2a2a2e;border-radius:14px;padding:8px}
+    canvas#profile{width:100%;height:180px;display:block}
+    .tacOnly{display:none} body.tactical .tacOnly{display:block} body.tactical .civOnly{display:none}
+    .brandBanner{position:relative;height:104px;border-radius:16px;overflow:hidden;margin-bottom:12px;background:#06080D url('/assets/banner-droncentinela.jpg') center/cover no-repeat;border:1px solid #3a2323}
+    .brandBanner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,8,13,.92),rgba(6,8,13,.28) 62%,rgba(229,57,53,.18))}
+    .brandBanner span{position:absolute;left:14px;top:13px;z-index:1;font-size:10px;letter-spacing:2px;color:#ff8a80;text-transform:uppercase}
+    .brandBanner b{position:absolute;left:14px;bottom:12px;z-index:1;font-size:20px;letter-spacing:.5px;color:#fff}
+    .govBrand{height:88px;border-radius:14px;margin-bottom:14px;background:#06080D url('/assets/banner-droncentinela.jpg') center/cover no-repeat;border:1px solid #3a2323;position:relative;overflow:hidden}
+    .govBrand:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,8,13,.94),rgba(6,8,13,.25))}
+    .govBrand b{position:absolute;left:14px;bottom:12px;z-index:1;font-size:18px;color:#fff;letter-spacing:.5px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><b>DronCentinela</b><span style="color:#cfa7a7;letter-spacing:1.2px">zfcxengine.com</span></div>
+    <div class="topRight">
+      <div class="modeGroup">
+        <button class="modeBtn active" id="btnCiv" onclick="setMode('civil')" data-i18n="mode_civil">CIVIL</button>
+        <button class="modeBtn" id="btnTac" onclick="setMode('tactical')" data-i18n="mode_tactical">TÁCTICO</button>
+      </div>
+      <select id="langSel" class="langSel" aria-label="Language" onchange="setLang(this.value)">
+        <option value="es">ES</option>
+        <option value="en">EN</option>
+        <option value="pt">PT</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card hero">
+      <div class="brandBanner"><span data-i18n="brand_sub">ZFCX · Defensive air awareness</span><b>DronCentinela</b></div>
+      <div class="k" data-i18n="k_airspace">Tu espacio aéreo cercano (referencia visual 1 km)</div>
+      <div class="radarWrap" id="domeWrap" style="aspect-ratio:1/1; border-radius:20px; overflow:hidden; background:radial-gradient(circle at 50% 40%,#1a1012,#09090b 70%); border:1px solid #2a1a1a;">
+        <div id="dome3d" style="width:100%;height:100%;min-height:360px"></div>
+        <div id="pill" class="pill verde" aria-live="polite" data-i18n="pill_green">SIN ALERTA</div>
+        <div data-i18n="k_dome_footer" style="position:absolute;left:12px;bottom:10px;font-size:10px;color:#b58a8a;letter-spacing:1px;text-transform:uppercase">Domo defensivo 1 km · retícula holográfica</div>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#32c36c"></i><span data-i18n="safe">Seguro</span></span>
+        <span><i class="dot" style="background:#f6a623"></i><span data-i18n="caution">Precaución</span></span>
+        <span><i class="dot" style="background:#e53935"></i><span data-i18n="alert">Alerta</span></span>
+        <span><i class="dot" style="background:#fff"></i><span data-i18n="target">Objetivo</span></span>
+      </div>
+      <div class="profileWrap">
+        <div class="k" style="margin-bottom:6px" data-i18n="k_profile">Perfil lateral (distancia / altura)</div>
+        <canvas id="profile" width="1000" height="360"></canvas>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="k" data-i18n="k_direction">Dirección</div><div class="v" id="dir">--</div></div>
+        <div class="stat"><div class="k" data-i18n="k_distance">Distancia</div><div class="v" id="dist">--<span class="u">m</span></div></div>
+        <div class="stat"><div class="k" data-i18n="k_alt_eta">Altura / ETA</div><div class="v" id="eta">--</div></div>
+      </div>
+      <div class="bigMsg" id="msg" data-i18n-html="msg_ready">Sistema listo. <strong>Si detecta riesgo, te avisará automáticamente.</strong></div>
+      <div class="meter"><i id="meter"></i></div>
+      <div class="note" id="meta" data-i18n="meta_ready">Índice de riesgo: 2% · Motor ZFCX activo · georreferenciación lista</div>
+    </div>
+
+    <div class="card">
+      <div class="k" data-i18n="k_control">Panel de control</div>
+      <div class="controls">
+        <button class="action" onclick="sim('acustico',0.35,t('note_hum'))"><span data-i18n="sim_hum">Simular zumbido</span></button>
+        <button class="action" onclick="sim('rf',0.55,t('note_rf'))"><span data-i18n="sim_rf">Simular señal RF</span></button>
+        <button class="action" onclick="sim('visual',0.82,t('note_vis'))"><span data-i18n="sim_vis">Simular avistamiento</span></button>
+        <button class="ghost" onclick="resetAll()"><span data-i18n="reset_demo">Reiniciar demo</span></button>
+      </div>
+      <div class="note tacOnly" id="tacInfo" data-i18n="tac_hint">Modo táctico: muestra vectores/telemetría (rumbo, distancia, altitud, ETA, confianza, fuente, celda).</div>
+      <div class="note civOnly" data-i18n="civ_hint">Modo civil: instrucciones simples y alerta automática. No necesitas operar nada.</div>
+
+      <div style="height:12px"></div>
+      <div class="k" data-i18n="k_activity">Confianza / actividad reciente</div>
+      <div class="list" id="events"><div class="ev"><span class="t" data-i18n="no_events">Sin eventos aún</span></div></div>
+
+      <div style="height:12px"></div>
+      <div class="k" data-i18n="k_governance">Gobernanza</div>
+      <div class="note" data-i18n="gov_note">Uso defensivo y preventivo. Al activar aceptas el uso responsable y la política de datos.</div>
+      <button class="ghost" style="margin-top:10px;width:100%" data-i18n="gov_open" onclick="openGov()">Ver panel de gobernanza</button>
+
+      <div style="height:14px"></div>
+      <div class="k" data-i18n="k_alerts">Alertas (sonido / voz / vibración)</div>
+      <div class="volRow"><span class="small" data-i18n="volume">Volumen</span><input id="vol" type="range" min="0" max="100" value="60" oninput="setVol(this.value)"><span class="small" id="volLabel">60%</span></div>
+      <div class="toggleRow">
+        <label class="chip"><input type="checkbox" id="voiceOn" checked> <span data-i18n="voice_guide">Voz guía</span></label>
+        <label class="chip"><input type="checkbox" id="vibeOn" checked> <span data-i18n="vibration">Vibración</span></label>
+        <label class="chip"><input type="checkbox" id="silentOn"> <span data-i18n="silent_mode">Modo silencio</span></label>
+      </div>
+      <div class="small" style="margin-top:8px" data-i18n="reflex_note">En alerta roja la app cambia a modo reflejo: dirección, distancia, altura y una sola instrucción. En modo silencio (táctico) se usa vibración.</div>
+      <div style="height:12px"></div>
+      <div class="k" data-i18n="k_bg_alert">Alerta en segundo plano (tipo sismo)</div>
+      <div class="note" id="pushStatus"><span data-i18n="push_status_initial">Activa la protección completa en un solo paso: gobernanza + alertas aunque la app esté cerrada.</span></div>
+      <div class="row" style="margin-top:10px">
+        <button class="action ok" id="btnPush" onclick="enablePushAlerts(false)"><span data-i18n="push_cta">Activar protección y alertas</span></button>
+      </div>
+      <div class="small" style="margin-top:8px" data-i18n="bg_note">Un solo paso: se muestra la autorización de datos y se solicita permiso de notificación. En Android, instala la app (“Agregar a pantalla de inicio”) para mayor confiabilidad.</div>
+    </div>
+  </div>
+  <div class="footer" data-i18n="footer">DronCentinela · ZFCX DronCentinela · zfcxengine.com · producto independiente · alerta defensiva</div>
+</div>
+<!-- Emergency Reflex Overlay -->
+<div class="emg" id="emg"><div class="emgBox">
+  <div class="emgTitle"><span data-i18n="emg_title">Alerta de riesgo aéreo</span></div>
+  <div class="emgMain" id="emgMain"><span data-i18n="emg_seek">BUSCA COBERTURA</span></div>
+  <svg class="emgArrow" id="emgArrow" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="86" fill="none" stroke="#5a2a2a" stroke-width="6"/>
+    <circle cx="100" cy="100" r="10" fill="#ff8a80"/>
+    <polygon id="emgPoly" points="100,20 124,90 100,74 76,90" fill="#ff5252"/>
+    <text x="100" y="168" text-anchor="middle" fill="#ffd0d0" font-size="16" font-family="system-ui" data-i18n="emg_dir_arrow">DIRECCIÓN DE AMENAZA</text>
+  </svg>
+  <div class="emgGrid">
+    <div><div class="emgK"><span data-i18n="k_distance">Distancia</span></div><div class="emgV" id="emgDist">--</div></div>
+    <div><div class="emgK"><span data-i18n="k_altitude">Altura</span></div><div class="emgV" id="emgAlt">--</div></div>
+    <div><div class="emgK"><span data-i18n="k_arrival">Llega en</span></div><div class="emgV" id="emgEta">--</div></div>
+  </div>
+  <div class="emgAction" id="emgAction"><span data-i18n="emg_go_now">MUÉVETE A COBERTURA AHORA</span></div>
+  <div class="emgSmall" id="emgDir" data-i18n="emg_dir_initial">Dirección: --</div>
+  <div style="margin-top:18px"><button onclick="ackEmergency()" style="background:transparent;color:#f2dede;border:1px solid #6a3a3a;padding:12px 20px;border-radius:12px;font-size:13px;font-weight:700;letter-spacing:.5px;cursor:pointer;backdrop-filter:blur(4px)"><span data-i18n="emg_safe">Estoy a salvo · volver al panel</span></button></div>
+</div></div>
+
+<!-- Governance modal -->
+<div class="modal" id="gov"><div class="box">
+  <div class="govBrand"><b>DronCentinela · ZFCX</b></div>
+  <h3><span data-i18n="gov_title">Autorización de tratamiento de datos y gobernanza</span></h3>
+  <p data-i18n-html="gov_intro"><b>DronCentinela</b> (ZFCX DronCentinela, producto independiente) es una herramienta de <b>alerta defensiva temprana</b>. No controla, no interfiere y no neutraliza drones. La alerta es de apoyo y no sustituye a autoridades.</p>
+  <p class="small" style="background:#122316;color:#bff0c8;padding:10px;border-radius:10px;border:1px solid #2e5a3a" data-i18n-html="gov_one_step"><b>Con una sola acción</b> activas la protección: aceptas la gobernanza de datos, se registra tu consentimiento y se activa la alerta en segundo plano (notificación) para avisarte aunque la app esté cerrada.</p>
+  <div style="background:#101012;border:1px solid #2a2a2e;border-radius:12px;padding:12px;margin:10px 0;font-size:13px;color:#d7d7db;line-height:1.55">
+    <p style="margin:0 0 6px" data-i18n-html="gov_what"><b>Qué pasa al aceptar:</b> se crea un identificador anónimo de dispositivo, se guarda tu consentimiento (auditable), se activa el radar/alerta y se solicitará permiso de notificaciones para avisarte en segundo plano.</p>
+    <p style="margin:0 0 6px" data-i18n-html="gov_owner"><b>Responsable:</b> ZFCX DronCentinela (zfcxengine.com). <b>Contacto derechos:</b> soporte@zfcxengine.com.</p>
+    <p style="margin:0 0 6px" data-i18n-html="gov_data"><b>Datos:</b> identificador de dispositivo/token, ubicación aproximada/precisa (si la autorizas), señales de detección (BT/Wi-Fi/acústica según permisos), eventos de alerta.</p>
+    <p style="margin:0 0 6px" data-i18n-html="gov_purpose"><b>Finalidad:</b> detectar riesgo aéreo, calcular alerta, confirmar por geocelda y avisarte; seguridad y auditoría.</p>
+    <p style="margin:0 0 6px" data-i18n-html="gov_cell"><b>Geocelda colaborativa:</b> aporte <b>anónimo y agregado por celda</b>; no se expone tu ubicación exacta a otros usuarios.</p>
+    <p style="margin:0 0 6px" data-i18n-html="gov_rights"><b>Derechos (ARCO / Habeas Data):</b> conocer, actualizar, rectificar, suprimir, revocar y solicitar prueba. Marco: Ley 1581 de 2012 (CO) y estándar GDPR/ePrivacy cuando aplique.</p>
+    <p style="margin:0" data-i18n-html="gov_retention"><b>Conservación:</b> mínima necesaria; eventos agregados/anonimizados. <b>Seguridad:</b> HTTPS, token, minimización, auditoría, sin lógica sensible en cliente.</p>
+  </div>
+
+  <label class="chip" style="display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:10px"><input type="checkbox" id="cg_location" checked> <span data-i18n-html="cg_location">Autorizo <b>ubicación</b> para calcular distancia/dirección y alerta local.</span></label>
+  <label class="chip" style="display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:10px"><input type="checkbox" id="cg_cell" checked> <span data-i18n-html="cg_cell">Autorizo aporte <b>anónimo por geocelda</b> (sin exponer mi ubicación exacta).</span></label>
+  <label class="chip" style="display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:10px"><input type="checkbox" id="cg_audio"> <span data-i18n-html="cg_audio">Autorizo <b>micrófono</b> (futuro) para detección acústica local. (Opcional)</span></label>
+  <label class="chip" style="display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:10px"><input type="checkbox" id="cg_policy" checked> <span data-i18n-html="cg_policy">He leído y <b>autorizo</b> el tratamiento para las finalidades defensivas descritas.</span></label>
+  <p class="small" id="govMsg" style="color:#ffb4b4;min-height:18px"></p>
+  <div class="row">
+    <button class="action ok" id="btnAcceptAll" onclick="acceptGovAndPush()"><span data-i18n="gov_accept">Aceptar y activar protección + alertas</span></button>
+    <button class="ghost" onclick="acceptGovPartial()"><span data-i18n="gov_partial">Continuar sin aceptar (limitado)</span></button>
+    <button class="ghost no" onclick="rejectGov()"><span data-i18n="gov_reject">Rechazar</span></button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button class="ghost" onclick="revokeConsent()"><span data-i18n="gov_revoke">Revocar autorización</span></button>
+    <button class="ghost" onclick="closeGovOnly()"><span data-i18n="gov_close">Cerrar</span></button>
+  </div>
+  <p class="small" style="margin-top:10px" data-i18n-html="gov_version">Versión: v1-2026-12-14 · Este panel no constituye asesoría legal; el texto final debe validarse con asesor jurídico/SIC.</p>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script>
+// (bloque duplicado eliminado; ver definiciones activas más abajo)
+const eventsEl = document.getElementById('events');
+const profile = document.getElementById('profile');
+const pctx = profile.getContext('2d');
+const pill = document.getElementById('pill');
+const msg = document.getElementById('msg');
+const meta = document.getElementById('meta');
+const meter = document.getElementById('meter');
+let lastLevel='verde';
+let audioCtx=null;
+let volume=0.6;
+let token=localStorage.getItem('dc_token')||'';
+let mode=localStorage.getItem('dc_mode')||'civil';
+window._lastTargets=[]; window._lastLevel='verde'; window._userPos=null;
+let ackedRed=false;
+
+/* ---------- i18n (ES / EN / PT) ---------- */
+const I18N = {
+  es: {
+    mode_civil:'CIVIL', mode_tactical:'TÁCTICO', gov_title:'Autorización de tratamiento de datos y gobernanza', gov_accept:'Aceptar y activar protección + alertas', gov_partial:'Continuar sin aceptar (limitado)', gov_reject:'Rechazar', gov_revoke:'Revocar autorización', gov_close:'Cerrar', cg_location:'Autorizo ubicación para calcular distancia/dirección y alerta local.', cg_cell:'Autorizo aporte anónimo por geocelda (sin exponer mi ubicación exacta).', cg_audio:'Autorizo micrófono (futuro) para detección acústica local. (Opcional)', cg_policy:'He leído y autorizo el tratamiento para las finalidades defensivas descritas.', brand_sub:'Defensive air awareness',
+    pill_green:'SIN ALERTA', pill_amber:'PRECAUCIÓN', pill_red:'ALERTA ALTA',
+    safe:'Seguro', caution:'Precaución', alert:'Alerta', target:'Objetivo',
+    systemic_ready:'Sistema listo.', auto_notify:'Si detecta riesgo, te avisará automáticamente.',
+    sim_hum:'Simular zumbido', sim_rf:'Simular señal RF', sim_vis:'Simular avistamiento',
+    reset_demo:'Reiniciar demo',
+    no_events:'Sin eventos aún',
+    verified:'V real', false_alarm:'? falso', simulated:'SIMULADO',
+    activating:'Activando gobernanza y protección...', policy_required:'Debes autorizar la política para activar la protección.', voice_guide:'Voz guía', vibration:'Vibración', silent_mode:'Modo silencio',
+    gov_accepted_bg:'Gobernanza aceptada. Activando alertas en segundo plano...',
+    protection_active:'Protección activa: gobernanza aceptada + alertas en segundo plano habilitadas.',
+    gov_ok_bg_fail:'Gobernanza aceptada. La alerta en segundo plano no se activó (puedes activarla desde el panel).',
+    limited_mode:'Modo limitado: no se envían datos al servidor ni se activa alerta colaborativa.',
+    revoked:'Autorización rechazada/revocada. No se tratarán datos.',
+    activate_to_send:'Activa la protección para enviar eventos.',
+    risk_index:'Índice de riesgo', zfcx_engine:'Motor ZFCX activo', geo_real:'pos. usuario real', geo_target:'objetivo geoloc.', geo_est:'estimada',
+    no_target_tac:'Modo táctico: sin objetivo activo. Esperando señales.',
+    msg_red:'Alerta:', msg_amber:'Precaución:', msg_red_tail:'Busca cobertura y mantente atento.', msg_amber_tail:'Mantente alerta.',
+    speak_red:'Alerta. Objeto a {d} metros, altura {a} metros, dirección {dir}. Busca cobertura.',
+    speak_amber:'Atención. Posible presencia detectada. Mantente alerta.',
+    emg_title:'Alerta de riesgo aéreo', emg_seek:'BUSCA COBERTURA', emg_immediate:'COBERTURA INMEDIATA',
+    emg_dir_arrow:'DIRECCIÓN DE AMENAZA', emg_safe:'Estoy a salvo · volver al panel',
+    emg_take_cover:'ALÉJATE Y BUSCA COBERTURA', emg_hide:'AGÁCHATE Y CÚBRETE AHORA',
+    emg_go_now:'MUÉVETE A COBERTURA AHORA', emg_threat_from:'Amenaza desde', emg_source:'fuente',
+    feedback_ok_v:'avistamiento confirmado', feedback_ok_f:'falsa alarma',
+    feedback_err_no:'No se pudo registrar:', feedback_err:'Error registrando feedback',
+    push_nudge_gov:'Para activar alertas en segundo plano, acepta la gobernanza con un solo paso aquí abajo.',
+    push_unsupported:'Este navegador no soporta alertas push en segundo plano.',
+    push_perm:'Permiso de notificaciones no concedido.',
+    push_no_sw:'No se pudo registrar el servicio de alertas.',
+    push_no_vapid:'No hay llave VAPID disponible en servidor.',
+    push_active:'Alertas en segundo plano ACTIVAS en este dispositivo. Te avisaremos aunque cierres la app.',
+    push_btn_active:'Alertas activas ✓', push_fail_server:'No se pudo registrar la suscripción en servidor.',
+    push_error:'Error activando alertas:', push_unknown:'desconocido',
+    push_gov_pending:'Gobernanza activa. Falta un paso: activa las alertas en segundo plano para recibir avisos con la app cerrada.',
+    push_full:'Protección completa ACTIVA: gobernanza aceptada + alertas en segundo plano.',
+    push_only:'Alertas en segundo plano ACTIVAS. Falta completar la gobernanza de datos (un paso).',
+    push_btn_full:'Protección activa ✓', push_btn_complete:'Completar gobernanza (1 paso)',
+    push_gov_nudge:'Ya tienes alertas en segundo plano. Completa la gobernanza con un solo clic para dejar todo en regla.',
+    push_status_initial:'Activa la protección completa en un solo paso: gobernanza + alertas aunque la app esté cerrada.', push_cta:'Activar protección y alertas', fb_prompt_ok:'¿Confirmas que había dron o fue falsa alarma? (opcional)', feedback_recorded:'Registrado'
+  },
+  en: {
+    mode_civil:'CIVIL', mode_tactical:'TACTICAL', gov_title:'Authorization of data processing and governance', gov_accept:'Accept and activate protection + alerts', gov_partial:'Continue without accepting (limited)', gov_reject:'Reject', gov_revoke:'Revoke authorization', gov_close:'Close', cg_location:'I authorize location to calculate distance/direction and local alert.', cg_cell:'I authorize anonymous geocell contribution (without exposing my exact location).', cg_audio:'I authorize microphone (future) for local acoustic detection. (Optional)', cg_policy:'I have read and authorize the processing for the defensive purposes described.', brand_sub:'Defensive air awareness',
+    pill_green:'NO ALERT', pill_amber:'CAUTION', pill_red:'HIGH ALERT',
+    safe:'Safe', caution:'Caution', alert:'Alert', target:'Target',
+    systemic_ready:'System ready.', auto_notify:'If risk is detected, you will be notified automatically.',
+    sim_hum:'Simulate hum', sim_rf:'Simulate RF signal', sim_vis:'Simulate sighting',
+    reset_demo:'Reset demo',
+    no_events:'No events yet',
+    verified:'✓ real', false_alarm:'? false', simulated:'SIMULATED',
+    activating:'Activating governance and protection...', policy_required:'You must authorize the policy to enable protection.', voice_guide:'Voice guide', vibration:'Vibration', silent_mode:'Silent mode',
+    gov_accepted_bg:'Governance accepted. Enabling background alerts...',
+    protection_active:'Protection active: governance accepted + background alerts enabled.',
+    gov_ok_bg_fail:'Governance accepted. Background alerts could not be enabled (you can activate them from the panel).',
+    limited_mode:'Limited mode: no data is sent to the server and no collaborative alert is enabled.',
+    revoked:'Authorization rejected/revoked. No data will be processed.',
+    activate_to_send:'Activate protection to send events.',
+    risk_index:'Risk index', zfcx_engine:'ZFCX engine active', geo_real:'real user pos.', geo_target:'target geoloc.', geo_est:'estimated',
+    no_target_tac:'Tactical mode: no active target. Waiting for signals.',
+    msg_red:'Alert:', msg_amber:'Caution:', msg_red_tail:'Seek cover and stay alert.', msg_amber_tail:'Stay alert.',
+    speak_red:'Alert. Object at {d} meters, altitude {a} meters, direction {dir}. Seek cover.',
+    speak_amber:'Attention. Possible presence detected. Stay alert.',
+    emg_title:'Air risk alert', emg_seek:'SEEK COVER', emg_immediate:'IMMEDIATE COVER',
+    emg_dir_arrow:'THREAT DIRECTION', emg_safe:'I am safe · back to panel',
+    emg_take_cover:'MOVE AWAY AND SEEK COVER', emg_hide:'DUCK AND TAKE COVER NOW',
+    emg_go_now:'MOVE TO COVER NOW', emg_threat_from:'Threat from', emg_source:'source',
+    feedback_ok_v:'sighting confirmed', feedback_ok_f:'false alarm',
+    feedback_err_no:'Could not register:', feedback_err:'Error registering feedback',
+    push_nudge_gov:'To enable background alerts, accept governance in one step below.',
+    push_unsupported:'This browser does not support background push alerts.',
+    push_perm:'Notification permission not granted.',
+    push_no_sw:'Could not register the alert service.',
+    push_no_vapid:'No VAPID key available on server.',
+    push_active:'Background alerts ACTIVE on this device. We will notify you even if you close the app.',
+    push_btn_active:'Alerts active ✓', push_fail_server:'Could not register subscription on server.',
+    push_error:'Error enabling alerts:', push_unknown:'unknown',
+    push_gov_pending:'Governance active. One step left: enable background alerts to receive notices with the app closed.',
+    push_full:'Full protection ACTIVE: governance accepted + background alerts.',
+    push_only:'Background alerts ACTIVE. Governance still needs to be completed (one step).',
+    push_btn_full:'Protection active ✓', push_btn_complete:'Complete governance (1 step)',
+    push_gov_nudge:'You already have background alerts. Complete governance with one click to finish setup.',
+    push_status_initial:'Enable full protection in one step: governance + alerts even when the app is closed.', push_cta:'Activate protection and alerts', fb_prompt_ok:'Was there a drone, or was it a false alarm? (optional)', feedback_recorded:'Registered'
+  },
+  pt: {
+    mode_civil:'CIVIL', mode_tactical:'TÁTICO', gov_title:'Autorização de tratamento de dados e governança', gov_accept:'Aceitar e ativar proteção + alertas', gov_partial:'Continuar sem aceitar (limitado)', gov_reject:'Rejeitar', gov_revoke:'Revogar autorização', gov_close:'Fechar', cg_location:'Autorizo localização para calcular distância/direção e alerta local.', cg_cell:'Autorizo contribuição anônima por geocélula (sem expor minha localização exata).', cg_audio:'Autorizo microfone (futuro) para detecção acústica local. (Opcional)', cg_policy:'Li e autorizo o tratamento para as finalidades defensivas descritas.', brand_sub:'Consciência aérea defensiva',
+    pill_green:'SEM ALERTA', pill_amber:'ATENÇÃO', pill_red:'ALERTA ALTA',
+    safe:'Seguro', caution:'Atenção', alert:'Alerta', target:'Alvo',
+    systemic_ready:'Sistema pronto.', auto_notify:'Se detectar risco, avisaremos automaticamente.',
+    sim_hum:'Simular zumbido', sim_rf:'Simular sinal RF', sim_vis:'Simular avistamento',
+    reset_demo:'Reiniciar demo',
+    no_events:'Ainda sem eventos',
+    verified:'✓ real', false_alarm:'? falso', simulated:'SIMULADO',
+    activating:'Ativando governança e proteção...', policy_required:'Você deve autorizar a política para ativar a proteção.', voice_guide:'Guia de voz', vibration:'Vibração', silent_mode:'Modo silencioso',
+    gov_accepted_bg:'Governança aceita. Ativando alertas em segundo plano...',
+    protection_active:'Proteção ativa: governança aceita + alertas em segundo plano ativados.',
+    gov_ok_bg_fail:'Governança aceita. Não foi possível ativar os alertas em segundo plano (você pode ativá-los no painel).',
+    limited_mode:'Modo limitado: nenhum dado é enviado ao servidor e nenhum alerta colaborativo é ativado.',
+    revoked:'Autorização rejeitada/revogada. Nenhum dado será processado.',
+    activate_to_send:'Ative a proteção para enviar eventos.',
+    risk_index:'Índice de risco', zfcx_engine:'Motor ZFCX ativo', geo_real:'pos. usuário real', geo_target:'geoloc. do alvo', geo_est:'estimada',
+    no_target_tac:'Modo tático: sem alvo ativo. Aguardando sinais.',
+    msg_red:'Alerta:', msg_amber:'Atenção:', msg_red_tail:'Procure abrigo e fique atento.', msg_amber_tail:'Fique atento.',
+    speak_red:'Alerta. Objeto a {d} metros, altitude {a} metros, direção {dir}. Procure abrigo.',
+    speak_amber:'Atenção. Possível presença detectada. Fique atento.',
+    emg_title:'Alerta de risco aéreo', emg_seek:'PROCURE ABRIGO', emg_immediate:'ABRIGO IMEDIATO',
+    emg_dir_arrow:'DIREÇÃO DA AMEAÇA', emg_safe:'Estou seguro · voltar ao painel',
+    emg_take_cover:'AFASTE-SE E PROCURE ABRIGO', emg_hide:'ABAIXE-SE E PROTEJA-SE AGORA',
+    emg_go_now:'VÁ PARA ABRIGO AGORA', emg_threat_from:'Ameaça desde', emg_source:'fonte',
+    feedback_ok_v:'avistamento confirmado', feedback_ok_f:'falso alarme',
+    feedback_err_no:'Não foi possível registrar:', feedback_err:'Erro ao registrar feedback',
+    push_nudge_gov:'Para ativar alertas em segundo plano, aceite a governança em uma etapa abaixo.',
+    push_unsupported:'Este navegador não suporta alertas push em segundo plano.',
+    push_perm:'Permissão de notificações não concedida.',
+    push_no_sw:'Não foi possível registrar o serviço de alertas.',
+    push_no_vapid:'Nenhuma chave VAPID disponível no servidor.',
+    push_active:'Alertas em segundo plano ATIVOS neste dispositivo. Avisaremos mesmo se você fechar o app.',
+    push_btn_active:'Alertas ativos ✓', push_fail_server:'Não foi possível registrar a inscrição no servidor.',
+    push_error:'Erro ao ativar alertas:', push_unknown:'desconhecido',
+    push_gov_pending:'Governança ativa. Falta uma etapa: ative os alertas em segundo plano para receber avisos com o app fechado.',
+    push_full:'Proteção completa ATIVA: governança aceita + alertas em segundo plano.',
+    push_only:'Alertas em segundo plano ATIVOS. Falta concluir a governança de dados (uma etapa).',
+    push_btn_full:'Proteção ativa ✓', push_btn_complete:'Concluir governança (1 etapa)',
+    push_gov_nudge:'Você já tem alertas em segundo plano. Conclua a governança com um clique para finalizar.',
+    push_status_initial:'Ative a proteção completa em uma etapa: governança + alertas mesmo com o app fechado.', push_cta:'Ativar proteção e alertas', fb_prompt_ok:'Havia um dron ou foi falso alarme? (opcional)', feedback_recorded:'Registrado'
+  }
+};
+Object.assign(I18N.es, {});
+Object.assign(I18N.en, {});
+Object.assign(I18N.pt, {});
+Object.assign(I18N.es, {"canvas_ground": "SUELO 0 m"});
+Object.assign(I18N.en, {"canvas_ground": "GROUND 0 m"});
+Object.assign(I18N.pt, {"canvas_ground": "SOLO 0 m"});
+Object.assign(I18N.es, {"cell_word": "celda", "note_hum": "zumbido detectado", "note_rf": "señal de control detectada", "note_vis": "objeto acercándose", "tac_dynamic": "Modo táctico: rumbo {bearing}° · dist {dist}m · alt {alt}m · vel {speed}m/s · conf {conf}% · fuente {source}{cell}"});
+Object.assign(I18N.en, {"cell_word": "cell", "note_hum": "humming detected", "note_rf": "control signal detected", "note_vis": "object approaching", "tac_dynamic": "Tactical mode: bearing {bearing}° · dist {dist}m · alt {alt}m · speed {speed}m/s · conf {conf}% · source {source}{cell}"});
+Object.assign(I18N.pt, {"cell_word": "célula", "note_hum": "zumbido detectado", "note_rf": "sinal de controle detectada", "note_vis": "objeto se aproximando", "tac_dynamic": "Modo tático: rumo {bearing}° · dist {dist}m · alt {alt}m · vel {speed}m/s · conf {conf}% · fonte {source}{cell}"});
+Object.assign(I18N.es, {"k_airspace": "Tu espacio aéreo cercano (referencia visual 1 km)", "k_dome_footer": "Domo defensivo 1 km · retícula holográfica", "k_profile": "Perfil lateral (distancia / altura)", "k_direction": "Dirección", "k_distance": "Distancia", "k_alt_eta": "Altura / ETA", "k_altitude": "Altura", "k_arrival": "Llega en", "k_control": "Panel de control", "k_activity": "Confianza / actividad reciente", "k_governance": "Gobernanza", "k_alerts": "Alertas (sonido / voz / vibración)", "k_bg_alert": "Alerta en segundo plano (tipo sismo)", "tac_hint": "Modo táctico: muestra vectores/telemetría (rumbo, distancia, altitud, ETA, confianza, fuente, celda).", "civ_hint": "Modo civil: instrucciones simples y alerta automática. No necesitas operar nada.", "gov_note": "Uso defensivo y preventivo. Al activar aceptas el uso responsable y la política de datos.", "gov_open": "Ver panel de gobernanza", "volume": "Volumen", "reflex_note": "En alerta roja la app cambia a modo reflejo: dirección, distancia, altura y una sola instrucción. En modo silencio (táctico) se usa vibración.", "bg_note": "Un solo paso: se muestra la autorización de datos y se solicita permiso de notificación. En Android, instala la app (\"Agregar a pantalla de inicio\") para mayor confiabilidad.", "footer": "DronCentinela · ZFCX DronCentinela · zfcxengine.com · producto independiente · alerta defensiva", "emg_dir_initial": "Dirección: --", "canvas_no_target": "SIN OBJETIVO ACTIVO", "canvas_profile_scale": "perfil distancia / altura - escala real", "canvas_altitude": "ALTITUD", "canvas_distance": "distancia", "canvas_side": "PERFIL LATERAL", "canvas_active": "OBJETIVO ACTIVO", "canvas_you": "Tú", "canvas_human_ref": "(ref. humana)", "dirs": ["N", "NE", "E", "SE", "S", "SO", "O", "NO"]});
+Object.assign(I18N.en, {"k_airspace": "Your nearby airspace (visual reference 1 km)", "k_dome_footer": "Defensive dome 1 km · holographic reticle", "k_profile": "Side profile (distance / altitude)", "k_direction": "Direction", "k_distance": "Distance", "k_alt_eta": "Altitude / ETA", "k_altitude": "Altitude", "k_arrival": "Arrives in", "k_control": "Control panel", "k_activity": "Confidence / recent activity", "k_governance": "Governance", "k_alerts": "Alerts (sound / voice / vibration)", "k_bg_alert": "Background alerts (earthquake-alert style)", "tac_hint": "Tactical mode: shows vectors/telemetry (bearing, distance, altitude, ETA, confidence, source, cell).", "civ_hint": "Civil mode: simple instructions and automatic alert. You do not need to operate anything.", "gov_note": "Defensive and preventive use. By activating you accept responsible use and the data policy.", "gov_open": "View governance panel", "volume": "Volume", "reflex_note": "On red alert the app switches to reflex mode: direction, distance, altitude and one single instruction. Silent (tactical) mode uses vibration.", "bg_note": "One step: the data authorization is shown and notification permission is requested. On Android, install the app (\"Add to home screen\") for higher reliability.", "footer": "DronCentinela · ZFCX DronCentinela · zfcxengine.com · independent product · defensive alert", "emg_dir_initial": "Direction: --", "canvas_no_target": "NO ACTIVE TARGET", "canvas_profile_scale": "distance / altitude profile - real scale", "canvas_altitude": "ALTITUDE", "canvas_distance": "distance", "canvas_side": "SIDE PROFILE", "canvas_active": "ACTIVE TARGET", "canvas_you": "You", "canvas_human_ref": "(human ref.)", "dirs": ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]});
+Object.assign(I18N.pt, {"k_airspace": "Seu espaço aéreo próximo (referência visual 1 km)", "k_dome_footer": "Domo defensivo 1 km · retícula holográfica", "k_profile": "Perfil lateral (distância / altitude)", "k_direction": "Direção", "k_distance": "Distância", "k_alt_eta": "Altitude / ETA", "k_altitude": "Altitude", "k_arrival": "Chega em", "k_control": "Painel de controle", "k_activity": "Confiança / atividade recente", "k_governance": "Governança", "k_alerts": "Alertas (som / voz / vibração)", "k_bg_alert": "Alertas em segundo plano (estilo alerta de terremoto)", "tac_hint": "Modo tático: mostra vetores/telemetria (rumo, distância, altitude, ETA, confiança, fonte, célula).", "civ_hint": "Modo civil: instruções simples e alerta automático. Você não precisa operar nada.", "gov_note": "Uso defensivo e preventivo. Ao ativar, você aceita o uso responsável e a política de dados.", "gov_open": "Ver painel de governança", "volume": "Volume", "reflex_note": "No alerta vermelho o app muda para modo reflexo: direção, distância, altitude e uma única instrução. No modo silencioso (tático) é usada vibração.", "bg_note": "Uma etapa: a autorização de dados é mostrada e a permissão de notificações é solicitada. No Android, instale o app (\"Adicionar à tela inicial\") para maior confiabilidade.", "footer": "DronCentinela · ZFCX DronCentinela · zfcxengine.com · produto independente · alerta defensiva", "emg_dir_initial": "Direção: --", "canvas_no_target": "NENHUM ALVO ATIVO", "canvas_profile_scale": "perfil distância / altitude - escala real", "canvas_altitude": "ALTITUDE", "canvas_distance": "distância", "canvas_side": "PERFIL LATERAL", "canvas_active": "ALVO ATIVO", "canvas_you": "Você", "canvas_human_ref": "(ref. humana)", "dirs": ["N", "NE", "L", "SE", "S", "SO", "O", "NO"]});
+const GOV_TR={"es": {"gov_intro": "<b>DronCentinela</b> (ZFCX DronCentinela, producto independiente) es una herramienta de <b>alerta defensiva temprana</b>. No controla, no interfiere y no neutraliza drones. La alerta es de apoyo y no sustituye a autoridades.", "gov_one_step": "<b>Con una sola acción</b> activas la protecci&#243;n: aceptas la gobernanza de datos, se registra tu consentimiento y se activa la alerta en segundo plano (notificaci&#243;n) para avisarte aunque la app est&#233; cerrada.", "gov_what": "<b>Qué pasa al aceptar:</b> se crea un identificador anónimo de dispositivo, se guarda tu consentimiento (auditable), se activa el radar/alerta y se solicitará permiso de notificaciones para avisarte en segundo plano.", "gov_owner": "<b>Responsable:</b> ZFCX DronCentinela (zfcxengine.com). <b>Contacto derechos:</b> soporte@zfcxengine.com.", "gov_data": "<b>Datos:</b> identificador de dispositivo/token, ubicación aproximada/precisa (si la autorizas), señales de detección (BT/Wi-Fi/acústica según permisos), eventos de alerta.", "gov_purpose": "<b>Finalidad:</b> detectar riesgo aéreo, calcular alerta, confirmar por geocelda y avisarte; seguridad y auditoría.", "gov_cell": "<b>Geocelda colaborativa:</b> aporte <b>anónimo y agregado por celda</b>; no se expone tu ubicación exacta a otros usuarios.", "gov_rights": "<b>Derechos (ARCO / Habeas Data):</b> conocer, actualizar, rectificar, suprimir, revocar y solicitar prueba. Marco: Ley 1581 de 2012 (CO) y estándar GDPR/ePrivacy cuando aplique.", "gov_retention": "<b>Conservación:</b> mínima necesaria; eventos agregados/anonimizados. <b>Seguridad:</b> HTTPS, token, minimización, auditoría, sin lógica sensible en cliente.", "gov_version": "Versión: v1-2026-12-14 · Este panel no constituye asesoría legal; el texto final debe validarse con asesor jurídico/SIC.", "cg_location": "Autorizo <b>ubicación</b> para calcular distancia/dirección y alerta local.", "cg_cell": "Autorizo aporte <b>anónimo por geocelda</b> (sin exponer mi ubicación exacta).", "cg_audio": "Autorizo <b>micrófono</b> (futuro) para detección acústica local. (Opcional)", "cg_policy": "He leído y <b>autorizo</b> el tratamiento para las finalidades defensivas descritas.", "msg_ready": "Sistema listo. <strong>Si detecta riesgo, te avisará automáticamente.</strong>", "meta_ready": "Índice de riesgo: 2% · Motor ZFCX activo · georreferenciación lista"}, "en": {"gov_intro": "<b>DronCentinela</b> (ZFCX DronCentinela, independent product) is an <b>early defensive alert</b> tool. It does not control, interfere with, or neutralize drones. The alert is supportive and does not replace authorities.", "gov_one_step": "<b>With one action</b> you enable protection: you accept data governance, your consent is recorded, and background alerts (notifications) are enabled to notify you even when the app is closed.", "gov_what": "<b>What happens when you accept:</b> an anonymous device identifier is created, your consent is stored (auditable), the radar/alert is enabled, and notification permission is requested to notify you in the background.", "gov_owner": "<b>Controller:</b> ZFCX DronCentinela (zfcxengine.com). <b>Rights contact:</b> soporte@zfcxengine.com.", "gov_data": "<b>Data:</b> device/token identifier, approximate/precise location (if authorized), detection signals (BT/Wi-Fi/acoustic per permissions), alert events.", "gov_purpose": "<b>Purpose:</b> detect air risk, calculate alert, confirm by geocell and notify you; security and auditing.", "gov_cell": "<b>Collaborative geocell:</b> <b>anonymous, cell-aggregated</b> contribution; your exact location is not exposed to other users.", "gov_rights": "<b>Rights (ARCO / Habeas Data):</b> access, update, rectify, delete, revoke and request proof. Framework: Law 1581 of 2012 (CO) and GDPR/ePrivacy standard where applicable.", "gov_retention": "<b>Retention:</b> minimum necessary; aggregated/anonymized events. <b>Security:</b> HTTPS, token, minimization, auditing, no sensitive logic in the client.", "gov_version": "Version: v1-2026-12-14 · This panel is not legal advice; final text must be validated with legal counsel/SIC.", "cg_location": "I authorize <b>location</b> to calculate distance/direction and local alert.", "cg_cell": "I authorize <b>anonymous geocell</b> contribution (without exposing my exact location).", "cg_audio": "I authorize <b>microphone</b> (future) for local acoustic detection. (Optional)", "cg_policy": "I have read and <b>authorize</b> the processing for the defensive purposes described.", "msg_ready": "System ready. <strong>If risk is detected, you will be notified automatically.</strong>", "meta_ready": "Risk index: 2% · ZFCX engine active · georeferencing ready"}, "pt": {"gov_intro": "<b>DronCentinela</b> (ZFCX DronCentinela, produto independente) é uma ferramenta de <b>alerta defensiva antecipada</b>. Não controla, não interfere e não neutraliza drones. O alerta é de apoio e não substitui autoridades.", "gov_one_step": "<b>Com uma única ação</b> você ativa a proteção: aceita a governança de dados, seu consentimento é registrado e os alertas em segundo plano (notificação) são ativados para avisá-lo mesmo com o app fechado.", "gov_what": "<b>O que acontece ao aceitar:</b> um identificador anônimo de dispositivo é criado, seu consentimento é armazenado (auditável), o radar/alerta é ativado e a permissão de notificações é solicitada.", "gov_owner": "<b>Responsável:</b> ZFCX DronCentinela (zfcxengine.com). <b>Contato de direitos:</b> soporte@zfcxengine.com.", "gov_data": "<b>Dados:</b> identificador de dispositivo/token, localização aproximada/exata (se autorizada), sinais de detecção (BT/Wi-Fi/acústico conforme permissões), eventos de alerta.", "gov_purpose": "<b>Finalidade:</b> detectar risco aéreo, calcular alerta, confirmar por geocélula e avisar você; segurança e auditoria.", "gov_cell": "<b>Geocélula colaborativa:</b> contribuição <b>anônima e agregada por célula</b>; sua localização exata não é exposta a outros usuários.", "gov_rights": "<b>Direitos (ARCO / Habeas Data):</b> conhecer, atualizar, retificar, suprimir, revogar e solicitar prova. Marco: Lei 1581 de 2012 (CO) e padrão GDPR/ePrivacy quando aplicável.", "gov_retention": "<b>Retenção:</b> mínima necessária; eventos agregados/anonimizados. <b>Segurança:</b> HTTPS, token, minimização, auditoria, sem lógica sensível no cliente.", "gov_version": "Versão: v1-2026-12-14 · Este painel não constitui aconselhamento jurídico; o texto final deve ser validado com assessoria jurídica/SIC.", "cg_location": "Autorizo <b>localização</b> para calcular distância/direção e alerta local.", "cg_cell": "Autorizo contribuição <b>anônima por geocélula</b> (sem expor minha localização exata).", "cg_audio": "Autorizo <b>microfone</b> (futuro) para detecção acústica local. (Opcional)", "cg_policy": "Li e <b>autorizo</b> o tratamento para as finalidades defensivas descritas.", "msg_ready": "Sistema pronto. <strong>Se detectar risco, avisaremos automaticamente.</strong>", "meta_ready": "Índice de risco: 2% · Motor ZFCX ativo · georreferenciamento pronto"}};
+let LANG='es';
+function detectLang(){
+  let saved=localStorage.getItem('dc_lang');
+  if(saved && I18N[saved]) return saved;
+  const nav=(navigator.language||'es').toLowerCase();
+  if(nav.indexOf('pt')===0) return 'pt';
+  if(nav.indexOf('en')===0) return 'en';
+  return 'es';
+}
+function t(k, vars){ let v=(I18N[LANG]&&I18N[LANG][k]) || I18N.es[k] || k; if(vars) Object.keys(vars).forEach(x=>{ v=v.split('{'+x+'}').join(vars[x]); }); return v; }
+function setLang(next, skipReload){
+  if(!I18N[next]) next='es';
+  LANG=next; localStorage.setItem('dc_lang',next);
+  document.documentElement.lang=next;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.getAttribute('data-i18n'); if(I18N[next][k]!==undefined) el.textContent=I18N[next][k]; });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{ const k=el.getAttribute('data-i18n-html'); const d=(GOV_TR[next]||{})[k] || (GOV_TR.es||{})[k]; if(d!==undefined) el.innerHTML=d; });
+  const sel=document.getElementById('langSel'); if(sel) sel.value=next;
+  // retell dynamic status/messages if already rendered
+  try{
+    if(window._lastState){ render(window._lastState); }
+    if(localStorage.getItem('dc_push')==='1') restorePushState();
+  }catch(e){}
+  return next;
+}
+LANG=detectLang();
+
+function setMode(m){ mode=m; localStorage.setItem('dc_mode',m); document.body.classList.toggle('tactical', m==='tactical'); document.getElementById('btnCiv').classList.toggle('active', m==='civil'); document.getElementById('btnTac').classList.toggle('active', m==='tactical'); }
+setMode(mode);
+
+let anonDeviceId=localStorage.getItem('dc_anon_id')||'';
+if(!anonDeviceId){ anonDeviceId='dev-'+Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem('dc_anon_id',anonDeviceId); }
+function headers(){ const h={'Content-Type':'application/json','X-DC-Device':anonDeviceId}; if(token) h['Authorization']='Bearer '+token; return h; }
+async function activate(){
+  const c=localStorage.getItem('dc_consent');
+  if(c!=='accepted'){ openGov(); return; }
+  let body={consent:true,device_name:'movil-web',consent_version:'v1-2026-12-14',consent_location:true,consent_audio:false,consent_anonymous_cell:true};
+  try{ const o=JSON.parse(localStorage.getItem('dc_consent_opts')||'null'); if(o) body=o; }catch(e){}
+  try{ const r=await fetch('/api/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); const j=await r.json(); if(j.token){ token=j.token; localStorage.setItem('dc_token',token);} }catch(e){}
+}
+
+function ensureAudio(){ if(!audioCtx){ const C=window.AudioContext||window.webkitAudioContext; if(C) audioCtx=new C(); } if(audioCtx && audioCtx.state==='suspended'){ audioCtx.resume().catch(()=>{}); } }
+function setVol(v){ volume=Math.max(0,Math.min(1, v/100)); document.getElementById('volLabel').textContent = Math.round(volume*100)+'%'; }
+function beep(freq=880,dur=0.18,when=0,type='sine',gain=0.18){ if(!audioCtx) return; const o=audioCtx.createOscillator(); const g=audioCtx.createGain(); o.type=type; o.frequency.value=freq; g.gain.setValueAtTime(0.0001,audioCtx.currentTime+when); g.gain.exponentialRampToValueAtTime(Math.max(0.001,gain*volume),audioCtx.currentTime+when+0.01); g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+when+dur); o.connect(g).connect(audioCtx.destination); o.start(audioCtx.currentTime+when); o.stop(audioCtx.currentTime+when+dur+0.02); }
+function speak(text){ try{ if(!document.getElementById('voiceOn').checked) return; if(document.getElementById('silentOn').checked) return; const u=new SpeechSynthesisUtterance(text); u.lang=(LANG==='en'?'en-US':(LANG==='pt'?'pt-BR':'es-CO')); u.rate=1.05; u.pitch=1; u.volume=volume; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+function vibrate(pattern){ try{ if(!document.getElementById('vibeOn').checked) return; if(navigator.vibrate) navigator.vibrate(pattern);}catch(e){} }
+function playAlert(level){ if(document.getElementById('silentOn').checked && level!=='rojo'){ return; } ensureAudio(); if(!audioCtx) return; if(document.getElementById('silentOn').checked) return; const now=audioCtx.currentTime; if(level==='rojo'){ [0,0.18,0.36,0.62,0.8,0.98].forEach((t,i)=>beep(i%2?660:880,0.12,now+t,'square',0.22)); beep(440,0.5,now+1.2,'sawtooth',0.12); } else if(level==='amarillo'){ [0,0.25,0.5].forEach((t,i)=>beep(700+i*60,0.14,now+t,'triangle',0.18)); } }
+
+
+function dirLabel(deg){ const dirs=t('dirs'); return dirs[Math.round(deg/45)%8]; }
+function levelText(level){ return level==='rojo'?t('pill_red'):(level==='amarillo'?t('pill_amber'):t('pill_green')); }
+function msgFor(s, tg){ if(s.level==='rojo'){ const d=tg?Math.round(tg.distance_m)+' m':'cerca'; const eta=tg?(tg.eta_s<60?tg.eta_s+' s':'~'+Math.round(tg.eta_s/60)+' min'):'--'; return '⚠ <strong>'+t('msg_red')+'</strong> '+d+', ETA <strong>'+eta+'</strong>. '+t('msg_red_tail');} if(s.level==='amarillo'){ return '⚠ <strong>'+t('msg_amber')+'</strong> '+t('msg_amber_tail');} return t('systemic_ready')+' <strong>'+t('auto_notify')+'</strong>'; }
+
+/* ---------- 3D DOME (Three.js) ---------- */
+let scene,camera,renderer,domeGroup,domeShell,domeWire,terrain,personGroup,ring1,ring2,sweepMesh,targetGroup,ambient,pointL;
+let domeMat, domeShellMat, gridMat;
+let trailCanvas, trailCtx, trailTex, trailMesh;
+let domeFragments = [];
+function levelColor(level){ return level==='rojo'?0xff3b3b:(level==='amarillo'?0xf6a623:0x39d98a); }
+function levelColorCss(level){ return level==='rojo'?'#ff3b3b':(level==='amarillo'?'#f6a623':'#39d98a'); }
+
+function makeLabel(text, color, sizeW, sizeH, font){
+  const c=document.createElement('canvas'); c.width=sizeW||256; c.height=sizeH||96;
+  const ctx=c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height);
+  ctx.font=font||'bold 44px Arial'; ctx.fillStyle=color||'#ffd7d7'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(text, c.width/2, c.height/2+2);
+  const tex=new THREE.CanvasTexture(c); tex.needsUpdate=true; return tex;
+}
+
+function buildSentinel(){
+  const g = new THREE.Group();
+  const armor = new THREE.MeshStandardMaterial({color:0xdfe5ee, roughness:0.28, metalness:0.72});
+  const dark  = new THREE.MeshStandardMaterial({color:0x2f3642, roughness:0.35, metalness:0.65});
+  const glow  = new THREE.MeshStandardMaterial({color:0x7ff6ff, emissive:0x1ad7ff, emissiveIntensity:0.9, roughness:0.15, metalness:0.4});
+  const coreMat = new THREE.MeshStandardMaterial({color:0xff6a5a, emissive:0xff2a1a, emissiveIntensity:1.1, roughness:0.2, metalness:0.3});
+  const soft  = new THREE.MeshStandardMaterial({color:0xcfd8e3, roughness:0.35, metalness:0.45});
+
+  // base platform (tech)
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.85,0.95,0.12,32), dark); base.position.y=0.06; g.add(base);
+  const baseRing = new THREE.Mesh(new THREE.TorusGeometry(0.82,0.035,12,64), new THREE.MeshBasicMaterial({color:0x39d98a,transparent:true,opacity:0.9})); baseRing.rotation.x=Math.PI/2; baseRing.position.y=0.13; g.add(baseRing); g.userData.baseRing=baseRing;
+  const baseRing2 = new THREE.Mesh(new THREE.TorusGeometry(0.62,0.02,12,64), new THREE.MeshBasicMaterial({color:0x7ff6ff,transparent:true,opacity:0.45})); baseRing2.rotation.x=Math.PI/2; baseRing2.position.y=0.13; g.add(baseRing2); g.userData.baseRing2=baseRing2;
+
+  // organic human-like body using lathe (profile revolution)
+  const profilePts = [
+    new THREE.Vector2(0.0, 0.0),
+    new THREE.Vector2(0.14, 0.0),   // foot
+    new THREE.Vector2(0.13, 0.06),
+    new THREE.Vector2(0.10, 0.10),  // ankle
+    new THREE.Vector2(0.11, 0.28),  // calf
+    new THREE.Vector2(0.13, 0.45),  // knee
+    new THREE.Vector2(0.15, 0.62),  // thigh
+    new THREE.Vector2(0.18, 0.78),  // upper thigh
+    new THREE.Vector2(0.22, 0.88),  // hips
+    new THREE.Vector2(0.20, 0.98),  // waist
+    new THREE.Vector2(0.24, 1.10),  // lower torso
+    new THREE.Vector2(0.28, 1.28),  // chest
+    new THREE.Vector2(0.24, 1.42),  // upper chest
+    new THREE.Vector2(0.16, 1.52),  // shoulders/neck base
+    new THREE.Vector2(0.11, 1.58),  // neck
+    new THREE.Vector2(0.12, 1.64),  // neck top
+    new THREE.Vector2(0.0, 1.64)
+  ];
+  const bodyGeo = new THREE.LatheGeometry(profilePts, 28);
+  const body = new THREE.Mesh(bodyGeo, armor);
+  body.position.y = 0.12;
+  g.add(body);
+
+  // head (separate for nicer shape)
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 20), soft);
+  head.scale.set(0.9, 1.05, 0.95);
+  head.position.y = 1.98;
+  g.add(head);
+
+  // helmet/visor (futuristic)
+  const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.235, 24, 20, 0, Math.PI*2, 0, Math.PI*0.72), dark);
+  helmet.scale.set(0.92, 1.05, 0.98);
+  helmet.position.y = 2.0;
+  g.add(helmet);
+  const visor = new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.19,0.08,24,1,true, -Math.PI*0.45, Math.PI*0.9), glow);
+  visor.rotation.x = Math.PI/2;
+  visor.position.set(0,2.0,0.07);
+  visor.scale.set(0.9,1,1);
+  g.add(visor); g.userData.visor=visor;
+  const visorLine = new THREE.Mesh(new THREE.BoxGeometry(0.26,0.015,0.06), new THREE.MeshBasicMaterial({color:0x9fffff,transparent:true,opacity:0.9}));
+  visorLine.position.set(0,2.0,0.2); g.add(visorLine);
+
+  // shoulders (rounded)
+  const shoulderL = new THREE.Mesh(new THREE.SphereGeometry(0.11,16,16), dark); shoulderL.position.set(-0.30,1.58,0); shoulderL.scale.set(1.2,0.8,1); g.add(shoulderL);
+  const shoulderR = new THREE.Mesh(new THREE.SphereGeometry(0.11,16,16), dark); shoulderR.position.set(0.30,1.58,0); shoulderR.scale.set(1.2,0.8,1); g.add(shoulderR);
+
+  // arms (tapered, more natural pose)
+  function makeArm(sign){
+    const ag = new THREE.Group();
+    const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.06,0.42,12), armor); upper.position.y=-0.21; ag.add(upper);
+    const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.065,12,12), dark); elbow.position.y=-0.43; ag.add(elbow);
+    const fore = new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.045,0.38,12), soft); fore.position.y=-0.64; fore.position.z=0.05; fore.rotation.x=0.18; ag.add(fore);
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.055,10,10), dark); hand.position.set(0,-0.84,0.09); ag.add(hand);
+    ag.position.set(sign*0.33,1.58,0);
+    ag.rotation.z = sign*0.18;
+    ag.rotation.x = 0.08;
+    return ag;
+  }
+  g.add(makeArm(-1)); g.add(makeArm(1));
+
+  // legs split suggestion (subtle, to avoid "single column" look)
+  const legSep = new THREE.Mesh(new THREE.BoxGeometry(0.03,0.55,0.16), new THREE.MeshBasicMaterial({color:0x06080d,transparent:true,opacity:0.35}));
+  legSep.position.set(0,0.5,0.05); g.add(legSep);
+
+  // chest/core tech
+  const chestPlate = new THREE.Mesh(new THREE.BoxGeometry(0.30,0.18,0.10), dark); chestPlate.position.set(0,1.42,0.18); g.add(chestPlate);
+  const core = new THREE.Mesh(new THREE.SphereGeometry(0.07,16,16), coreMat); core.position.set(0,1.42,0.24); g.add(core); g.userData.core=core;
+  const spine = new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.45,10), glow); spine.position.set(0,1.22,0.17); g.add(spine);
+
+  // belt tech ring
+  const belt = new THREE.Mesh(new THREE.TorusGeometry(0.21,0.025,10,40), new THREE.MeshBasicMaterial({color:0x7ff6ff,transparent:true,opacity:0.55}));
+  belt.rotation.x=Math.PI/2; belt.position.y=1.0; g.add(belt);
+
+  // holographic scan plane
+  const scanGeo = new THREE.RingGeometry(0.3, 0.95, 64);
+  const scanMat = new THREE.MeshBasicMaterial({color:0x39d98a, transparent:true, opacity:0.18, side:THREE.DoubleSide});
+  const scan = new THREE.Mesh(scanGeo, scanMat); scan.rotation.x=-Math.PI/2; scan.position.y=0.18; g.add(scan); g.userData.scan=scan;
+
+  // shadow
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.9,32), new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.35}));
+  shadow.rotation.x=-Math.PI/2; shadow.position.y=0.01; g.add(shadow);
+
+  // label
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:makeLabel('TÚ','#ffd7d7',256,96,'bold 52px Arial'),transparent:true,depthWrite:false}));
+  sp.scale.set(1.4,0.5,1); sp.position.set(0,2.55,0); g.add(sp);
+  return g;
+}
+
+function buildDome(){
+  domeGroup = new THREE.Group(); scene.add(domeGroup);
+  domeFragments = [];
+
+  // inner volumetric glow shell
+  domeShellMat = new THREE.MeshBasicMaterial({color:0x39d98a, transparent:true, opacity:0.035, side:THREE.DoubleSide, depthWrite:false});
+  domeShell = new THREE.Mesh(new THREE.SphereGeometry(7.9, 48, 28, 0, Math.PI*2, 0, Math.PI/2), domeShellMat);
+  domeGroup.add(domeShell);
+
+  // outer glass shell
+  const glassMat = new THREE.MeshPhysicalMaterial ? new THREE.MeshPhysicalMaterial({color:0x9fdcff, metalness:0.1, roughness:0.05, transparent:true, opacity:0.10, side:THREE.DoubleSide, depthWrite:false}) 
+    : new THREE.MeshStandardMaterial({color:0x9fdcff, metalness:0.2, roughness:0.1, transparent:true, opacity:0.10, side:THREE.DoubleSide, depthWrite:false});
+  const glass = new THREE.Mesh(new THREE.SphereGeometry(8.05, 48, 28, 0, Math.PI*2, 0, Math.PI/2), glassMat);
+  domeGroup.add(glass); domeGroup.userData.glass = glass; domeGroup.userData.glassMat = glassMat;
+
+  // structural wireframe
+  domeMat = new THREE.MeshBasicMaterial({color:0x39d98a, wireframe:true, transparent:true, opacity:0.16});
+  domeWire = new THREE.Mesh(new THREE.SphereGeometry(8, 24, 14, 0, Math.PI*2, 0, Math.PI/2), domeMat);
+  domeGroup.add(domeWire);
+
+  // latitude structural rings
+  [1.2,2.6,4.0,5.4,6.8].forEach((yy,i)=>{
+    const r = Math.sqrt(Math.max(0.1, 8*8 - yy*yy));
+    const tor = new THREE.Mesh(new THREE.TorusGeometry(r, 0.025, 8, 100), new THREE.MeshBasicMaterial({color:0x7ff6ff, transparent:true, opacity:0.22 - i*0.02}));
+    tor.rotation.x = Math.PI/2; tor.position.y = yy; tor.userData.struct=true;
+    domeGroup.add(tor); domeFragments.push(tor);
+  });
+  // meridian arcs
+  for(let i=0;i<8;i++){
+    const a = (i/8)*Math.PI*2;
+    const pts=[];
+    for(let j=0;j<=24;j++){ const ph = (j/24)*(Math.PI/2); pts.push(new THREE.Vector3(Math.cos(a)*8*Math.cos(ph), 8*Math.sin(ph), Math.sin(a)*8*Math.cos(ph))); }
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color:0x7ff6ff, transparent:true, opacity:0.18}));
+    line.userData.struct=true; domeGroup.add(line); domeFragments.push(line);
+  }
+
+  // glass panel fragments (partial dome patches) to simulate construction
+  const fragMatBase = ()=>new THREE.MeshBasicMaterial({color:0x8fefff, transparent:true, opacity:0.10, side:THREE.DoubleSide, depthWrite:false});
+  const fragEdgeMat = ()=>new THREE.LineBasicMaterial({color:0xbfffff, transparent:true, opacity:0.35});
+  const patches = [
+    {phi:0, phiLen:0.9, th0:0.05, thLen:0.35}, {phi:1.2, phiLen:0.8, th0:0.25, thLen:0.35},
+    {phi:2.2, phiLen:1.0, th0:0.10, thLen:0.45}, {phi:3.4, phiLen:0.7, th0:0.35, thLen:0.35},
+    {phi:4.3, phiLen:0.9, th0:0.15, thLen:0.40}, {phi:5.3, phiLen:0.8, th0:0.45, thLen:0.30},
+    {phi:0.6, phiLen:0.7, th0:0.75, thLen:0.35}, {phi:2.8, phiLen:1.1, th0:0.70, thLen:0.35},
+    {phi:4.8, phiLen:0.8, th0:0.85, thLen:0.30}, {phi:1.8, phiLen:0.6, th0:0.95, thLen:0.30}
+  ];
+  patches.forEach((p,i)=>{
+    const geo = new THREE.SphereGeometry(8.08, 18, 10, p.phi, p.phiLen, p.th0, p.thLen);
+    const mat = fragMatBase(); mat.opacity = 0.06 + (i%3)*0.03;
+    const mesh = new THREE.Mesh(geo, mat); mesh.userData.frag=true; mesh.userData.baseOp=mat.opacity; mesh.userData.phase=i*0.7;
+    domeGroup.add(mesh); domeFragments.push(mesh);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 8), fragEdgeMat());
+    edges.userData.fragEdge=true; edges.userData.phase=i*0.7; domeGroup.add(edges); domeFragments.push(edges);
+  });
+
+  // apex emitter
+  const apex = new THREE.Mesh(new THREE.ConeGeometry(0.18,0.45,16), new THREE.MeshStandardMaterial({color:0x7ff6ff,emissive:0x39d98a,emissiveIntensity:0.8,transparent:true,opacity:0.9}));
+  apex.position.y=8.15; apex.rotation.x=Math.PI; domeGroup.add(apex); domeGroup.userData.apex=apex;
+}
+
+function buildRadarTrail(){
+  trailCanvas = document.createElement('canvas'); trailCanvas.width=512; trailCanvas.height=512;
+  trailCtx = trailCanvas.getContext('2d');
+  trailCtx.fillStyle='rgba(0,0,0,0)'; trailCtx.fillRect(0,0,512,512);
+  trailTex = new THREE.CanvasTexture(trailCanvas);
+  trailTex.needsUpdate = true;
+  const mat = new THREE.MeshBasicMaterial({map:trailTex, transparent:true, opacity:0.95, side:THREE.DoubleSide, depthWrite:false});
+  trailMesh = new THREE.Mesh(new THREE.CircleGeometry(7.8, 96), mat);
+  trailMesh.rotation.x = -Math.PI/2;
+  trailMesh.position.y = 0.03;
+  scene.add(trailMesh);
+}
+
+function updateRadarTrail(t, level){
+  if(!trailCtx || !trailTex) return;
+  // fade previous trail
+  trailCtx.globalCompositeOperation='source-over';
+  trailCtx.fillStyle='rgba(0,0,0,0.06)';
+  trailCtx.fillRect(0,0,512,512);
+  // draw current sweep wedge
+  const cx=256, cy=256, R=246;
+  const angle = (t * 0.72) % (Math.PI*2); // matches sweep rotation speed
+  // convert to canvas angle (y down). Three.js rotation.y increases CCW seen from above; map accordingly
+  const a = -angle - Math.PI/2;
+  const span = Math.PI/5;
+  const col = level==='rojo' ? [255,80,80] : (level==='amarillo' ? [246,166,35] : [80,255,170]);
+  const grad = trailCtx.createRadialGradient(cx,cy,10,cx,cy,R);
+  grad.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},0.02)`);
+  grad.addColorStop(0.35, `rgba(${col[0]},${col[1]},${col[2]},0.10)`);
+  grad.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0.55)`);
+  trailCtx.fillStyle = grad;
+  trailCtx.beginPath(); trailCtx.moveTo(cx,cy); trailCtx.arc(cx,cy,R,a, a+span, false); trailCtx.closePath(); trailCtx.fill();
+  // sweep leading edge line
+  trailCtx.strokeStyle = `rgba(${Math.min(255,col[0]+40)},${Math.min(255,col[1]+40)},${Math.min(255,col[2]+40)},0.75)`;
+  trailCtx.lineWidth = 2;
+  trailCtx.beginPath(); trailCtx.moveTo(cx,cy); trailCtx.lineTo(cx + Math.cos(a+span)*R, cy + Math.sin(a+span)*R); trailCtx.stroke();
+  trailTex.needsUpdate = true;
+}
+
+function initDome(){
+  const wrap = document.getElementById('dome3d');
+  if(!wrap || typeof THREE==='undefined') return;
+  scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x06080d, 0.028);
+  const w = wrap.clientWidth || 500, h = wrap.clientHeight || 500;
+  camera = new THREE.PerspectiveCamera(50, w/h, 0.1, 220);
+  camera.position.set(0, 8.5, 13.5);
+  camera.lookAt(0,1.5,0);
+  renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setSize(w,h); renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setClearColor(0x000000,0);
+  wrap.innerHTML=''; wrap.appendChild(renderer.domElement);
+
+  ambient = new THREE.AmbientLight(0xddeeff, 0.55); scene.add(ambient);
+  pointL = new THREE.PointLight(0x66ffcc, 1.2, 80); pointL.position.set(0,9,4); scene.add(pointL);
+  const rim = new THREE.PointLight(0x4488ff, 0.8, 80); rim.position.set(-8,6,-8); scene.add(rim);
+  const red = new THREE.PointLight(0xff5544, 0.25, 50); red.position.set(6,3,6); scene.add(red);
+
+  // holographic terrain grid
+  const gridGeo = new THREE.PlaneGeometry(40,40,50,50);
+  gridGeo.rotateX(-Math.PI/2);
+  const pos = gridGeo.attributes.position;
+  for(let i=0;i<pos.count;i++){ const x=pos.getX(i), z=pos.getZ(i); const y=Math.sin(x*0.35)*0.10 + Math.cos(z*0.28)*0.08 + Math.sin((x+z)*0.18)*0.05; pos.setY(i,y); }
+  pos.needsUpdate = true; gridGeo.computeVertexNormals();
+  gridMat = new THREE.MeshBasicMaterial({color:0x3ddc84, wireframe:true, transparent:true, opacity:0.13});
+  terrain = new THREE.Mesh(gridGeo, gridMat); terrain.position.y = 0; scene.add(terrain);
+  // contour rings on ground
+  [2,4,6,8].forEach(r=>{
+    const rg = new THREE.RingGeometry(r-0.03,r+0.03,96);
+    rg.rotateX(-Math.PI/2);
+    const rm = new THREE.MeshBasicMaterial({color:0x3ddc84, transparent:true, opacity:0.20, side:THREE.DoubleSide});
+    const ring = new THREE.Mesh(rg,rm); ring.position.y=0.02; ring.userData.groundRing=true; scene.add(ring);
+  });
+  // axis cross
+  const mkLine=(a,b,col,op)=>{ const g=new THREE.BufferGeometry().setFromPoints([a,b]); return new THREE.Line(g,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op||0.28})); };
+  scene.add(mkLine(new THREE.Vector3(-10,0.02,0), new THREE.Vector3(10,0.02,0), 0x3ddc84,0.25));
+  scene.add(mkLine(new THREE.Vector3(0,0.02,-10), new THREE.Vector3(0,0.02,10), 0x3ddc84,0.25));
+
+  buildRadarTrail();
+  buildDome();
+
+  // human sentinel
+  personGroup = buildSentinel();
+  scene.add(personGroup);
+
+  // protection rings (tech)
+  const r1g = new THREE.TorusGeometry(1.35,0.03,12,120); ring1 = new THREE.Mesh(r1g, new THREE.MeshBasicMaterial({color:0x39d98a,transparent:true,opacity:0.85})); ring1.rotation.x=Math.PI/2; ring1.position.y=0.95; scene.add(ring1);
+  const r2g = new THREE.TorusGeometry(1.85,0.018,12,120); ring2 = new THREE.Mesh(r2g, new THREE.MeshBasicMaterial({color:0x7ff6ff,transparent:true,opacity:0.35})); ring2.rotation.x=Math.PI/2; ring2.position.y=0.35; scene.add(ring2);
+
+  // sweep (visible wedge) - synced with radar trail
+  const sweepGeo = new THREE.CircleGeometry(7.8, 64, 0, Math.PI/5);
+  sweepGeo.rotateX(-Math.PI/2);
+  sweepMesh = new THREE.Mesh(sweepGeo, new THREE.MeshBasicMaterial({color:0x39d98a, transparent:true, opacity:0.07, side:THREE.DoubleSide, depthWrite:false}));
+  sweepMesh.position.y=0.04; scene.add(sweepMesh);
+
+  targetGroup = new THREE.Group(); scene.add(targetGroup);
+
+  window.addEventListener('resize', onDomeResize);
+  animateDome();
+}
+
+function onDomeResize(){ const wrap=document.getElementById('dome3d'); if(!wrap||!renderer||!camera) return; const w=wrap.clientWidth||500,h=wrap.clientHeight||500; camera.aspect=w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h); }
+
+function animateDome(){ requestAnimationFrame(animateDome); if(!renderer||!scene||!camera) return; const t=Date.now()*0.001;
+  if(ring1){ ring1.rotation.z += 0.01; ring1.position.y = 0.95 + Math.sin(t*1.5)*0.05; }
+  if(ring2){ ring2.rotation.z -= 0.006; }
+  if(sweepMesh){ sweepMesh.rotation.y = t*0.72; }
+  // radar trail shadow (real mapping persistence)
+  const levelNow = (pill && pill.className.indexOf('rojo')>-1) ? 'rojo' : ((pill && pill.className.indexOf('amarillo')>-1)?'amarillo':'verde');
+  updateRadarTrail(t, levelNow);
+
+  // human sentinel subtle motion
+  if(personGroup){
+    personGroup.rotation.y = Math.sin(t*0.35)*0.10;
+    if(personGroup.userData.scan){ personGroup.userData.scan.rotation.z -= 0.01; personGroup.userData.scan.material.opacity = 0.12 + Math.sin(t*2.2)*0.06; }
+    if(personGroup.userData.core){ const s=1 + Math.sin(t*3)*0.08; personGroup.userData.core.scale.set(s,s,s); }
+    if(personGroup.userData.baseRing){ personGroup.userData.baseRing.rotation.z += 0.015; }
+    if(personGroup.userData.baseRing2){ personGroup.userData.baseRing2.rotation.z -= 0.02; }
+    if(personGroup.userData.visor){ personGroup.userData.visor.material.emissiveIntensity = 0.7 + Math.sin(t*2.5)*0.3; }
+  }
+
+  // dome fragments "constructing" shimmer
+  if(domeFragments && domeFragments.length){
+    domeFragments.forEach((f,i)=>{
+      if(f.userData && f.userData.frag){
+        const base = f.userData.baseOp || 0.08;
+        f.material.opacity = base + Math.max(0, Math.sin(t*0.8 + f.userData.phase))*0.12;
+      }
+      if(f.userData && f.userData.fragEdge){
+        f.material.opacity = 0.18 + Math.max(0, Math.sin(t*0.8 + f.userData.phase + 0.4))*0.35;
+      }
+      if(f.userData && f.userData.struct && f.material && f.material.opacity !== undefined && f.type!=='Line'){
+        f.material.opacity = 0.12 + Math.sin(t*0.5 + i*0.2)*0.05;
+      }
+    });
+  }
+  if(domeGroup && domeGroup.userData.apex){ domeGroup.userData.apex.material.emissiveIntensity = 0.6 + Math.sin(t*2.0)*0.4; domeGroup.userData.apex.position.y = 8.15 + Math.sin(t*1.5)*0.05; }
+
+  // gentle camera orbit
+  const r=13.5; camera.position.x = Math.sin(t*0.10)*r; camera.position.z = Math.cos(t*0.10)*r; camera.position.y = 7.6 + Math.sin(t*0.22)*0.35; camera.lookAt(0,1.5,0);
+  renderer.render(scene,camera);
+}
+
+function clearTargets(){ if(!targetGroup) return; while(targetGroup.children.length) targetGroup.remove(targetGroup.children[0]); }
+
+function updateDomeTargets(targets, level){
+  if(!scene || typeof THREE==='undefined') return;
+  const col = levelColor(level);
+  if(domeMat) domeMat.color.setHex(col);
+  if(domeShellMat) domeShellMat.color.setHex(col);
+  if(gridMat) gridMat.color.setHex(level==='rojo'?0xff5555:(level==='amarillo'?0xf6a623:0x3ddc84));
+  if(ring1 && ring1.material) ring1.material.color.setHex(col);
+  if(ring2 && ring2.material) ring2.material.color.setHex(level==='rojo'?0xff8866:(level==='amarillo'?0xffcc66:0x7ff6ff));
+  if(sweepMesh && sweepMesh.material) sweepMesh.material.color.setHex(col);
+  if(domeGroup && domeGroup.userData.glassMat) domeGroup.userData.glassMat.color.setHex(level==='rojo'?0xff9999:(level==='amarillo'?0xffdd99:0x9fdcff));
+  if(personGroup && personGroup.userData.baseRing) personGroup.userData.baseRing.material.color.setHex(col);
+  if(personGroup && personGroup.userData.scan) personGroup.userData.scan.material.color.setHex(col);
+  scene.children.forEach(ch=>{ if(ch.userData && ch.userData.groundRing && ch.material) ch.material.color.setHex(level==='rojo'?0xff5555:(level==='amarillo'?0xf6a623:0x3ddc84)); });
+  if(pointL) pointL.color.setHex(col);
+  clearTargets();
+  (targets||[]).slice(0,6).forEach((tg,idx)=>{
+    const dist=Math.max(30, Math.min(1000, tg.distance_m||200));
+    const alt=Math.max(10, Math.min(350, tg.altitude_m||80));
+    const r = (dist/1000)*7.5;
+    const ang = ((tg.bearing||0) - 90) * Math.PI/180; // 0=N
+    const x = Math.cos(ang) * r;
+    const z = Math.sin(ang) * r;
+    const y = 0.4 + (alt/350)*5.5;
+    // drone body
+    const dMat = new THREE.MeshStandardMaterial({color:col, emissive:col, emissiveIntensity:0.45, roughness:0.35, metalness:0.4});
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.18,14,14), dMat); body.position.set(x,y,z); targetGroup.add(body);
+    const arm1 = new THREE.Mesh(new THREE.BoxGeometry(0.9,0.04,0.08), dMat); arm1.position.set(x,y,z); targetGroup.add(arm1);
+    const arm2 = new THREE.Mesh(new THREE.BoxGeometry(0.08,0.04,0.9), dMat); arm2.position.set(x,y,z); targetGroup.add(arm2);
+    // vertical uncertainty column
+    const colg = new THREE.CylinderGeometry(0.25,0.25,0.02,24);
+    const colm = new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.22});
+    const base = new THREE.Mesh(colg,colm); base.position.set(x,0.03,z); targetGroup.add(base);
+    // line to person
+    const lg = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,1.4,0), new THREE.Vector3(x,y,z)]);
+    const ln = new THREE.Line(lg, new THREE.LineDashedMaterial({color:col,transparent:true,opacity:0.75,dashSize:0.25,gapSize:0.15}));
+    ln.computeLineDistances(); targetGroup.add(ln);
+    // altitude drop line
+    const dg = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x,0.02,z), new THREE.Vector3(x,y,z)]);
+    const dn = new THREE.Line(dg, new THREE.LineBasicMaterial({color:col,transparent:true,opacity:0.28}));
+    targetGroup.add(dn);
+    // label sprite
+    const c=document.createElement('canvas'); c.width=256; c.height=96; const cx=c.getContext('2d');
+    cx.font='bold 34px Arial'; cx.fillStyle='#ffffff'; cx.textAlign='center';
+    cx.fillText(Math.round(dist)+'m / '+Math.round(alt)+'m',128,56);
+    const tx=new THREE.CanvasTexture(c); const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthTest:false})); sp.scale.set(2.2,0.8,1); sp.position.set(x,y+0.55,z); targetGroup.add(sp);
+  });
+}
+
+function drawProfile(tg, level){
+  const w=profile.width,h=profile.height; pctx.clearRect(0,0,w,h);
+  const groundY=h-70, left=150, right=w-90;
+  // background
+  const bg=pctx.createLinearGradient(0,0,0,h); bg.addColorStop(0,'#0a1016'); bg.addColorStop(1,'#06080d');
+  pctx.fillStyle=bg; pctx.fillRect(0,0,w,h);
+  // subtle scanlines/grid
+  pctx.strokeStyle='rgba(80,220,180,0.06)'; pctx.lineWidth=1;
+  for(let x=0;x<w;x+=40){ pctx.beginPath(); pctx.moveTo(x,0); pctx.lineTo(x,h); pctx.stroke(); }
+  for(let y=0;y<h;y+=40){ pctx.beginPath(); pctx.moveTo(0,y); pctx.lineTo(w,y); pctx.stroke(); }
+  // altitude zones
+  const maxM=350;
+  const yFor=m=> groundY - (m/maxM)*(groundY-45);
+  [100,200,300].forEach(m=>{ const y=yFor(m); pctx.strokeStyle='rgba(80,255,170,0.13)'; pctx.setLineDash([8,8]); pctx.beginPath(); pctx.moveTo(100,y); pctx.lineTo(w-30,y); pctx.stroke(); pctx.setLineDash([]);
+    pctx.fillStyle='rgba(140,255,210,0.55)'; pctx.font='16px monospace'; pctx.textAlign='right'; pctx.fillText(m+' m', 92, y+5); });
+  // ground
+  const grd=pctx.createLinearGradient(0,groundY,0,h); grd.addColorStop(0,'rgba(57,217,138,0.25)'); grd.addColorStop(1,'rgba(57,217,138,0.0)');
+  pctx.fillStyle=grd; pctx.fillRect(100,groundY,w-130,h-groundY);
+  pctx.strokeStyle='rgba(80,255,170,0.7)'; pctx.lineWidth=2; pctx.shadowColor='#39d98a'; pctx.shadowBlur=8;
+  pctx.beginPath(); pctx.moveTo(100,groundY); pctx.lineTo(w-30,groundY); pctx.stroke(); pctx.shadowBlur=0;
+  pctx.fillStyle='rgba(140,255,210,0.6)'; pctx.font='14px monospace'; pctx.textAlign='right'; pctx.fillText(t('canvas_ground'), 92, groundY+6);
+
+  // scale ruler (distance)
+  pctx.strokeStyle='rgba(120,200,255,0.25)'; pctx.lineWidth=1;
+  for(let m=0;m<=1000;m+=100){ const x=left + (m/1000)*(right-left); pctx.beginPath(); pctx.moveTo(x,groundY); pctx.lineTo(x,groundY+10); pctx.stroke();
+    pctx.fillStyle='rgba(120,200,255,0.45)'; pctx.font='12px monospace'; pctx.textAlign='center'; pctx.fillText(m+'m', x, groundY+26); }
+
+  // HUMAN MARKER at real scale position (1.8m) + architectural inset (not to airspace scale)
+  const humanH_m = 1.8;
+  const hy = yFor(humanH_m);
+  // real-scale marker (small but honest)
+  pctx.strokeStyle='rgba(255,215,215,0.9)'; pctx.lineWidth=2; pctx.beginPath(); pctx.moveTo(left-10,groundY); pctx.lineTo(left-10,hy); pctx.stroke();
+  pctx.beginPath(); pctx.moveTo(left-14,groundY); pctx.lineTo(left-6,groundY); pctx.stroke();
+  pctx.beginPath(); pctx.moveTo(left-14,hy); pctx.lineTo(left-6,hy); pctx.stroke();
+  pctx.fillStyle='#ffd7d7'; pctx.font='12px monospace'; pctx.textAlign='center'; pctx.fillText('1.8m', left-10, hy-6);
+  // glow base point
+  const colPerson = level==='rojo'?'#ff5252':(level==='amarillo'?'#f6a623':'#39d98a');
+  pctx.shadowColor=colPerson; pctx.shadowBlur=12; pctx.fillStyle=colPerson; pctx.beginPath(); pctx.arc(left,groundY-2,4,0,Math.PI*2); pctx.fill(); pctx.shadowBlur=0;
+
+  // Architectural human silhouette (inset) - detailed, not to airspace scale
+  const ix=left, iy=groundY; // anchor at feet on ground line
+  const s = 1.0; // drawing scale for inset figure
+  pctx.save();
+  pctx.translate(ix, iy);
+  // body fill
+  pctx.fillStyle='rgba(220,228,236,0.92)';
+  pctx.strokeStyle='rgba(160,220,255,0.35)'; pctx.lineWidth=1;
+  // head
+  pctx.beginPath(); pctx.ellipse(0,-78*s,8*s,9*s,0,0,Math.PI*2); pctx.fill(); pctx.stroke();
+  // neck
+  pctx.fillRect(-3*s,-69*s,6*s,5*s);
+  // torso (tapered)
+  pctx.beginPath(); pctx.moveTo(-11*s,-64*s); pctx.quadraticCurveTo(-14*s,-48*s,-12*s,-38*s); pctx.lineTo(12*s,-38*s); pctx.quadraticCurveTo(14*s,-48*s,11*s,-64*s); pctx.closePath(); pctx.fill(); pctx.stroke();
+  // pelvis
+  pctx.beginPath(); pctx.moveTo(-12*s,-38*s); pctx.quadraticCurveTo(-13*s,-30*s,-10*s,-24*s); pctx.lineTo(10*s,-24*s); pctx.quadraticCurveTo(13*s,-30*s,12*s,-38*s); pctx.closePath(); pctx.fill(); pctx.stroke();
+  // arms
+  pctx.beginPath(); pctx.moveTo(-11*s,-62*s); pctx.quadraticCurveTo(-20*s,-52*s,-18*s,-36*s); pctx.lineTo(-13*s,-36*s); pctx.quadraticCurveTo(-15*s,-50*s,-11*s,-56*s); pctx.closePath(); pctx.fill();
+  pctx.beginPath(); pctx.moveTo(11*s,-62*s); pctx.quadraticCurveTo(20*s,-52*s,18*s,-36*s); pctx.lineTo(13*s,-36*s); pctx.quadraticCurveTo(15*s,-50*s,11*s,-56*s); pctx.closePath(); pctx.fill();
+  // legs
+  pctx.beginPath(); pctx.moveTo(-10*s,-24*s); pctx.quadraticCurveTo(-11*s,-10*s,-9*s,0); pctx.lineTo(-3*s,0); pctx.quadraticCurveTo(-2*s,-10*s,-2*s,-24*s); pctx.closePath(); pctx.fill(); pctx.stroke();
+  pctx.beginPath(); pctx.moveTo(10*s,-24*s); pctx.quadraticCurveTo(11*s,-10*s,9*s,0); pctx.lineTo(3*s,0); pctx.quadraticCurveTo(2*s,-10*s,2*s,-24*s); pctx.closePath(); pctx.fill(); pctx.stroke();
+  // tech overlay on figure
+  pctx.strokeStyle='rgba(127,246,255,0.55)'; pctx.lineWidth=1;
+  pctx.beginPath(); pctx.moveTo(-18*s,-45*s); pctx.lineTo(18*s,-45*s); pctx.stroke();
+  pctx.beginPath(); pctx.arc(0,-50*s,4*s,0,Math.PI*2); pctx.stroke();
+  pctx.fillStyle=colPerson; pctx.shadowColor=colPerson; pctx.shadowBlur=10; pctx.beginPath(); pctx.arc(0,-50*s,2.5*s,0,Math.PI*2); pctx.fill(); pctx.shadowBlur=0;
+  // visor line
+  pctx.strokeStyle='rgba(127,246,255,0.9)'; pctx.lineWidth=2; pctx.beginPath(); pctx.moveTo(-5*s,-79*s); pctx.lineTo(5*s,-79*s); pctx.stroke();
+  // label
+  pctx.fillStyle='#ffd7d7'; pctx.font='bold 14px system-ui'; pctx.textAlign='center'; pctx.fillText(t('canvas_you'), 0, 18);
+  pctx.fillStyle='rgba(160,200,220,0.6)'; pctx.font='11px monospace'; pctx.fillText(t('canvas_human_ref'), 0, 32);
+  pctx.restore();
+
+  // target
+  if(!t){
+    pctx.fillStyle='rgba(140,255,210,0.45)'; pctx.textAlign='left'; pctx.font='20px monospace'; pctx.fillText(t('canvas_no_target'), 260, 120);
+    pctx.fillStyle='rgba(140,255,210,0.2)'; pctx.font='13px monospace'; pctx.fillText(t('canvas_profile_scale'), 260, 145);
+    return;
+  }
+  const dist=Math.max(30, Math.min(1000, tg.distance_m||200));
+  const alt=Math.max(10, Math.min(350, tg.altitude_m||80));
+  const x = left + (dist/1000) * (right-left);
+  const y = yFor(alt);
+  const color=level==='rojo'?'#ff5252':(level==='amarillo'?'#f6a623':'#7ff6ff');
+  // threat link
+  pctx.strokeStyle=color; pctx.lineWidth=2.5; pctx.setLineDash([10,8]); pctx.shadowColor=color; pctx.shadowBlur=10;
+  pctx.beginPath(); pctx.moveTo(left+18,groundY-55); pctx.lineTo(x,y); pctx.stroke(); pctx.setLineDash([]); pctx.shadowBlur=0;
+  // drop line
+  pctx.strokeStyle='rgba(255,255,255,0.12)'; pctx.lineWidth=1; pctx.setLineDash([4,6]); pctx.beginPath(); pctx.moveTo(x,groundY); pctx.lineTo(x,y); pctx.stroke(); pctx.setLineDash([]);
+  // drone icon (futuristic)
+  pctx.fillStyle=color; pctx.shadowColor=color; pctx.shadowBlur=16; pctx.beginPath(); pctx.arc(x,y,9,0,Math.PI*2); pctx.fill(); pctx.shadowBlur=0;
+  pctx.strokeStyle=color; pctx.lineWidth=2.5; pctx.beginPath(); pctx.moveTo(x-28,y); pctx.lineTo(x+28,y); pctx.stroke();
+  pctx.beginPath(); pctx.moveTo(x-22,y-9); pctx.lineTo(x-12,y+2); pctx.moveTo(x+22,y-9); pctx.lineTo(x+12,y+2); pctx.stroke();
+  pctx.strokeStyle='rgba(255,255,255,0.35)'; pctx.lineWidth=1; pctx.beginPath(); pctx.arc(x,y,15,0,Math.PI*2); pctx.stroke();
+  // labels
+  pctx.fillStyle='#ffffff'; pctx.textAlign='center'; pctx.font='bold 20px system-ui'; pctx.fillText(Math.round(alt)+' m', x, y-24);
+  pctx.fillStyle='rgba(200,230,255,0.75)'; pctx.font='14px monospace'; pctx.fillText(t('canvas_altitude'), x, y-42);
+  pctx.fillStyle='#cfcfd4'; pctx.font='16px monospace'; pctx.fillText(Math.round(dist)+' m '+t('canvas_distance'), (left+x)/2, groundY-14);
+  // corner hud
+  pctx.strokeStyle='rgba(127,246,255,0.35)'; pctx.lineWidth=1; pctx.strokeRect(w-170,10,160,46);
+  pctx.fillStyle='rgba(127,246,255,0.6)'; pctx.font='11px monospace'; pctx.textAlign='left'; pctx.fillText(t('canvas_side'), w-160, 28);
+  pctx.fillStyle=color; pctx.fillText(t('canvas_active'), w-160, 46);
+}
+
+function showEmergency(s, tg){ const emg=document.getElementById('emg'); if(!tg || s.level!=='rojo'){ ackedRed=false; emg.classList.remove('show'); return; }
+  if(ackedRed){ return; }
+  emg.classList.add('show');
+  document.getElementById('emgDist').textContent=Math.round(tg.distance_m)+' m';
+  document.getElementById('emgAlt').textContent=Math.round(tg.altitude_m)+' m';
+  const eta=tg.eta_s<60? (tg.eta_s+' s') : ('~'+Math.round(tg.eta_s/60)+' min');
+  document.getElementById('emgEta').textContent=eta;
+  const dir=dirLabel(tg.bearing||0); const deg=Math.round(tg.bearing||0);
+  document.getElementById('emgDir').textContent=t('emg_threat_from')+' '+dir+' ('+deg+'°) · '+t('emg_source')+' '+(tg.sensor||'sensor') + (tg.cell? ' · '+t('cell_word')+' '+tg.cell : '');
+  document.getElementById('emgMain').textContent = tg.distance_m<250 ? t('emg_immediate') : t('emg_seek');
+  document.getElementById('emgAction').textContent = tg.distance_m<250 ? t('emg_hide') : t('emg_take_cover');
+  document.getElementById('emgPoly').setAttribute('transform','rotate('+deg+' 100 100)');
+}
+function ackEmergency(){ ackedRed=true; document.getElementById('emg').classList.remove('show'); try{speechSynthesis.cancel();}catch(e){} }
+function maybeAlert(level, tg){ const rank={verde:0,amarillo:1,rojo:2}; if(rank[level]>rank[lastLevel]){ playAlert(level); if(level==='rojo'){ vibrate([300,120,300,120,500]); const d=tg?Math.round(tg.distance_m):'?'; const a=tg?Math.round(tg.altitude_m):'?'; const dir=tg?dirLabel(tg.bearing||0):''; speak(t('speak_red',{d:d,a:a,dir:dir})); } else if(level==='amarillo'){ vibrate([120,80,120]); speak(t('speak_amber')); } } lastLevel=level; }
+
+function renderEvents(list){
+  if(!list || !list.length){
+    const d=document.createElement('div'); d.className='ev';
+    const s=document.createElement('span'); s.className='t'; s.textContent='Sin eventos aún';
+    d.appendChild(s); return [d];
+  }
+  return list.map(e=>{
+    const row=document.createElement('div'); row.className='ev'; row.dataset.uid=e.uid||'';
+    const line=document.createElement('div');
+    const b=document.createElement('b'); b.textContent=e.sensor||''; line.appendChild(b);
+    line.appendChild(document.createTextNode(' · '+Math.round((e.confidence||0)*100)+'% · '+Math.round(e.distance_m||0)+'m · '+Math.round(e.altitude_m||0)+'m · '+dirLabel(e.bearing||0)));
+    if(e.cell){ const c=document.createElement('span'); c.style.color='#9ad'; c.textContent=' · '+t('cell_word')+' '+e.cell; line.appendChild(c); }
+    if(e.geo){ const g=document.createElement('span'); g.style.color='#8fd'; g.textContent=' · geo'; line.appendChild(g); }
+    if(e.source==='sim'){ const sm=document.createElement('span'); sm.style.color='#f7c26b'; sm.textContent=' · '+t('simulated'); line.appendChild(sm); }
+    if(e.evidence) line.appendChild(document.createTextNode(' · '+e.evidence));
+    const meta=document.createElement('div'); meta.className='t';
+    meta.appendChild(document.createTextNode((e.ts||'')+' · '+(e.note||'')));
+    if(e.uid && e.source!=='sim'){
+      [['verified','✓ real'],['false_positive','✗ falso']].forEach(([label,text])=>{
+        const btn=document.createElement('button'); btn.textContent=text;
+        btn.addEventListener('click',()=>sendFeedback(e.uid,label)); meta.appendChild(btn);
+      });
+    }
+    row.appendChild(line); row.appendChild(meta); return row;
+  });
+}
+
+function render(s){
+  window._lastState=s;
+  const level=s.level||'verde';
+  pill.className='pill '+level; pill.textContent=levelText(level);
+  const t0=(s.targets&&s.targets[0])||null; const targets=s.targets||[];
+  const dir=t0?dirLabel(t0.bearing||0)+' ('+Math.round(t0.bearing||0)+'°)':'--';
+  const dist=t0?Math.round(t0.distance_m)+' ':'--';
+  const eta=t0? (Math.round(t0.altitude_m)+'m / '+(t0.eta_s<60? t0.eta_s+'s' : Math.round(t0.eta_s/60)+'min')) : '--';
+  document.getElementById('dir').textContent=dir;
+  document.getElementById('dist').innerHTML=dist + (t0?'<span class="u">m</span>':'');
+  document.getElementById('eta').textContent=eta;
+  msg.innerHTML=msgFor(s,t0);
+  meter.style.width=Math.max(4,Math.round((s.p||0)*100))+'%';
+  const pct=Math.round((s.p||0)*100);
+  const cellInfo = s.cell ? ' · '+t('cell_word')+' '+s.cell : (t0&&t0.cell? ' · '+t('cell_word')+' '+t0.cell : '');
+  const geoTxt = t0 ? (t0.geo_target ? t('geo_target') : (t0.geo ? t('geo_real') : t('geo_est'))) : t('geo_est');
+  meta.textContent=t('risk_index')+': '+pct+'% · '+t('zfcx_engine')+' · geo '+geoTxt+cellInfo+(t0&&t0.source==='sim'?' · '+t('simulated'):'');
+  document.getElementById('tacInfo').textContent = t0 ? t('tac_dynamic',{bearing:Math.round(t0.bearing||0),dist:Math.round(t0.distance_m),alt:Math.round(t0.altitude_m),speed:(t0.speed_mps||'--'),conf:Math.round((t0.confidence||0)*100),source:(t0.sensor||'-')+(t0.evidence?'/'+t0.evidence:'')+(t0.source==='sim'?' · '+t('simulated'):''),cell:cellInfo}) : t('no_target_tac');
+  const ev=(s.events||[]).slice(0,12);
+  eventsEl.replaceChildren(...renderEvents(ev));
+  updateDomeTargets(targets, level); drawProfile(t0, level);
+  window._lastTargets=targets; window._lastLevel=level;
+  showEmergency(s,t0);
+  maybeAlert(level,t0);
+}
+
+async function refresh(){try{const r=await fetch('/api/status',{headers:headers()}); if(r.status===401){ await activate(); return;} const s=await r.json();render(s)}catch(e){}}
+async function sim(sensor,confidence,note){ensureAudio(); if(!token) await activate(); if(!token){ const el=document.getElementById('meta'); if(el) el.textContent=t('activate_to_send'); return; } const b=Math.floor(Math.random()*360);const d=Math.floor(120+Math.random()*700);const sp=(8+Math.random()*15).toFixed(1);const alt=Math.floor(30+Math.random()*170); const body={sensor,confidence,note,source:'sim',evidence:'synthetic',bearing:b,distance_m:d,speed_mps:parseFloat(sp),altitude_m:alt};
+  const opts=JSON.parse(localStorage.getItem('dc_consent_opts')||'{}');
+  if(window._userPos && opts.consent_location !== false){ body.user_lat=window._userPos.lat; body.user_lon=window._userPos.lon; body.user_accuracy_m=window._userPos.accuracy_m; }
+  await fetch('/api/events',{method:'POST',headers:headers(),body:JSON.stringify(body)});refresh();}
+async function resetAll(){ensureAudio(); lastLevel='verde'; ackedRed=false; document.getElementById('emg').classList.remove('show'); try{speechSynthesis.cancel();}catch(e){} await fetch('/api/reset',{method:'POST',headers:headers()});refresh();}
+function openGov(){document.getElementById('gov').style.display='flex'; const m=document.getElementById('govMsg'); if(m){ m.textContent=''; m.style.color='#ffb4b4'; } }
+function closeGovOnly(){document.getElementById('gov').style.display='none'}
+async function acceptGovCore(){
+  const policy=document.getElementById('cg_policy');
+  if(policy && !policy.checked){ const m=document.getElementById('govMsg'); m.style.color='#ffb4b4'; m.textContent=t('policy_required'); return false; }
+  const body={consent:true,device_name:'movil-web',consent_version:'v1-2026-12-14',consent_location:document.getElementById('cg_location')?document.getElementById('cg_location').checked:true,consent_audio:document.getElementById('cg_audio')?document.getElementById('cg_audio').checked:false,consent_anonymous_cell:document.getElementById('cg_cell')?document.getElementById('cg_cell').checked:true};
+  localStorage.setItem('dc_consent','accepted'); localStorage.setItem('dc_consent_opts',JSON.stringify(body));
+  try{ const r=await fetch('/api/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); const j=await r.json(); if(j.token){ token=j.token; localStorage.setItem('dc_token',token);} }catch(e){}
+  return true;
+}
+async function acceptGov(){
+  const ok = await acceptGovCore();
+  if(!ok) return;
+  closeGovOnly(); refresh();
+}
+async function acceptGovAndPush(){
+  const msg=document.getElementById('govMsg');
+  msg.style.color='#bff0c8';
+  msg.textContent=t('activating');
+  const ok = await acceptGovCore();
+  if(!ok) return;
+  msg.textContent=t('gov_accepted_bg');
+  const pushOk = await enablePushAlerts(true);
+  if(pushOk){
+    msg.textContent=t('protection_active');
+  } else {
+    msg.style.color='#ffd37a';
+    msg.textContent=t('gov_ok_bg_fail');
+  }
+  refresh();
+  setTimeout(closeGovOnly, 1400);
+}
+function clearClientState(){
+  try{
+    ['dc_token','dc_consent','dc_consent_opts','dc_push'].forEach(k=>localStorage.removeItem(k));
+    token='';
+  }catch(e){}
+  try{ if(navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({type:'DC_REVOKE'}); }catch(e){}
+  try{ if(navigator.serviceWorker){ navigator.serviceWorker.ready.then(reg=>reg.pushManager.getSubscription()).then(sub=>sub&&sub.unsubscribe()).catch(()=>{}); } }catch(e){}
+}
+
+async function acceptGovPartial(){
+  clearClientState();
+  localStorage.setItem('dc_consent','partial');
+  const m=document.getElementById('govMsg'); m.style.color='#ffd37a'; m.textContent=t('limited_mode');
+  setTimeout(closeGovOnly, 900);
+}
+async function rejectGov(){
+  try{ if(token){ await fetch('/api/consent/revoke',{method:'POST',headers:headers(),body:JSON.stringify({confirm:true})}); } }catch(e){}
+  clearClientState();
+  const m=document.getElementById('govMsg'); m.style.color='#ffb4b4'; m.textContent=t('revoked');
+  setTimeout(closeGovOnly, 900);
+}
+async function revokeConsent(){ await rejectGov(); }
+
+
+async function sendFeedback(uid,label){
+  try{
+    const note=prompt(t('fb_prompt_ok'))||'';
+    const r=await fetch('/api/events/'+encodeURIComponent(uid)+'/feedback',{method:'POST',headers:headers(),body:JSON.stringify({label,note})});
+    const j=await r.json();
+    if(j.ok){ const ev=document.querySelector('[data-uid="'+uid+'"]'); if(ev) ev.style.opacity='0.6'; alert(t('feedback_recorded')+': '+(label==='verified'?t('feedback_ok_v'):t('feedback_ok_f'))); }
+    else { alert(t('feedback_err_no')+' '+(j.detail||'error')); }
+    refresh();
+  }catch(e){ alert(t('feedback_err')); }
+}
+
+async function registerSW(){
+  if(!('serviceWorker' in navigator)) return null;
+  try{
+    const reg = await navigator.serviceWorker.register('/sw.js');
+    return reg;
+  }catch(e){ console.warn('SW register failed', e); return null; }
+}
+
+function urlBase64ToUint8Array(base64String) {
+  const padding = '='.repeat((4 - base64String.length % 4) % 4);
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const rawData = atob(base64);
+  const outputArray = new Uint8Array(rawData.length);
+  for (let i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+  return outputArray;
+}
+
+async function enablePushAlerts(fromGov){
+  const statusEl = document.getElementById('pushStatus');
+  const btn = document.getElementById('btnPush');
+  try{
+    // if user hasn't accepted governance, open the unified gov flow (which will come back here)
+    if(!fromGov && localStorage.getItem('dc_consent') !== 'accepted'){
+      openGov();
+      const m=document.getElementById('govMsg');
+      if(m){ m.style.color='#bff0c8'; m.textContent=t('push_nudge_gov'); }
+      return false;
+    }
+    if(!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)){
+      if(statusEl) statusEl.textContent = t('push_unsupported');
+      return false;
+    }
+    const perm = await Notification.requestPermission();
+    if(perm !== 'granted'){ if(statusEl) statusEl.textContent = t('push_perm'); return false; }
+    const reg = await registerSW();
+    if(!reg){ if(statusEl) statusEl.textContent = t('push_no_sw'); return false; }
+    const vapid = await fetch('/api/push/vapid').then(r=>r.json());
+    if(!vapid.ok || !vapid.publicKey){ if(statusEl) statusEl.textContent = t('push_no_vapid'); return false; }
+    let sub = await reg.pushManager.getSubscription();
+    if(!sub){
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(vapid.publicKey) });
+    }
+    const body = sub.toJSON();
+    body.anon_id = anonDeviceId;
+    const res = await fetch('/api/push/subscribe', {method:'POST', headers:headers(), body: JSON.stringify(body)}).then(r=>r.json());
+    if(res && res.ok){
+      if(statusEl) statusEl.textContent = t('push_active');
+      if(btn){ btn.textContent = t('push_btn_active'); btn.disabled = true; }
+      localStorage.setItem('dc_push','1');
+      return true;
+    } else {
+      if(statusEl) statusEl.textContent = t('push_fail_server');
+      return false;
+    }
+  }catch(e){
+    console.warn('push error', e);
+    if(statusEl) statusEl.textContent = t('push_error') + ' ' + (e && e.message ? e.message : t('push_unknown'));
+    return false;
+  }
+}
+
+async function restorePushState(){
+  try{
+    if(localStorage.getItem('dc_push')!=='1') {
+      // no push yet; if consent already accepted, nudge to enable push
+      if(localStorage.getItem('dc_consent')==='accepted'){
+        const statusEl=document.getElementById('pushStatus');
+        if(statusEl) statusEl.textContent=t('push_gov_pending');
+      }
+      return;
+    }
+    if(!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+    const reg = await registerSW();
+    if(!reg) return;
+    const sub = await reg.pushManager.getSubscription();
+    if(sub){
+      const consentOk = localStorage.getItem('dc_consent')==='accepted';
+      document.getElementById('pushStatus').textContent = consentOk ? t('push_full') : t('push_only');
+      const btn=document.getElementById('btnPush'); if(btn){ btn.textContent = consentOk ? t('push_btn_full') : t('push_btn_complete'); btn.disabled = consentOk; if(!consentOk){ btn.disabled=false; btn.onclick=function(){ openGov(); }; } }
+      // if push active but consent missing, gently prompt
+      if(!consentOk && !localStorage.getItem('dc_gov_nudged')){
+        localStorage.setItem('dc_gov_nudged','1');
+        setTimeout(()=>{ openGov(); const m=document.getElementById('govMsg'); if(m){ m.style.color='#bff0c8'; m.textContent=t('push_gov_nudge'); } }, 1200);
+      }
+    } else {
+      localStorage.removeItem('dc_push');
+    }
+  }catch(e){}
+}
+
+// Listen for SW messages (focus from notification)
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.addEventListener('message', (ev)=>{
+    if(ev.data && ev.data.type==='DC_ALERT'){
+      // bring to emergency view context
+      refresh();
+    }
+  });
+}
+
+const _consent = localStorage.getItem('dc_consent');
+if(!_consent){ setTimeout(openGov,600); } else if(_consent==='accepted'){ activate(); } else { /* partial/rejected: no activar */ }
+const _geoOpts=JSON.parse(localStorage.getItem('dc_consent_opts')||'{}');
+if(navigator.geolocation && localStorage.getItem('dc_consent')==='accepted' && _geoOpts.consent_location!==false){ navigator.geolocation.watchPosition(function(pos){ window._userPos={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy_m:pos.coords.accuracy,ts:Date.now()}; }, function(){}, {enableHighAccuracy:true,maximumAge:5000,timeout:10000}); }
+
+setLang(LANG, true);
+registerSW();
+restorePushState();
+initDome();
+drawProfile(null,'verde');
+refresh(); setInterval(refresh,3000);
+</script>
+</body>
+</html>

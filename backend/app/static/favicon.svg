@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">
+  <defs>
+    <radialGradient id="iris" cx="38%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#FECACA"/>
+      <stop offset="25%" stop-color="#F87171"/>
+      <stop offset="60%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#450A0A"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.25"/>
+      <stop offset="70%" stop-color="#DC2626" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCA5A5"/>
+      <stop offset="50%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#7F1D1D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Glow background -->
+  <circle cx="32" cy="32" r="28" fill="url(#glow)"/>
+
+  <!-- Outer ring (360° full circle) -->
+  <circle cx="32" cy="32" r="27" fill="none" stroke="url(#ring)" stroke-width="3"/>
+
+  <!-- Sclera (eye white base) -->
+  <path d="M12 32 Q12 18 22 14 Q32 10 42 14 Q52 18 52 32 Q52 46 42 50 Q32 54 22 50 Q12 46 12 32 Z" fill="#1C0505"/>
+
+  <!-- Sclera inner glow -->
+  <path d="M12 32 Q12 18 22 14 Q32 10 42 14 Q52 18 52 32 Q52 46 42 50 Q32 54 22 50 Q12 46 12 32 Z" fill="none" stroke="#7F1D1D" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- Iris -->
+  <circle cx="32" cy="32" r="11" fill="url(#iris)"/>
+
+  <!-- Iris outer ring -->
+  <circle cx="32" cy="32" r="11" fill="none" stroke="#7F1D1D" stroke-width="1.5" opacity="0.7"/>
+
+  <!-- Pupil -->
+  <circle cx="32" cy="32" r="5" fill="#020617"/>
+
+  <!-- Main highlight -->
+  <ellipse cx="27.5" cy="27" rx="3.5" ry="2.5" fill="white" opacity="0.9" transform="rotate(-25 27.5 27)"/>
+  <!-- Secondary highlight -->
+  <ellipse cx="36" cy="36.5" rx="1.8" ry="1.2" fill="white" opacity="0.25" transform="rotate(-25 36 36.5)"/>
+
+  <!-- Subtle top shadow on eye -->
+  <path d="M14 26 Q22 14 32 12 Q42 14 50 26" fill="none" stroke="#000" stroke-width="2" opacity="0.3" stroke-linecap="round"/>
+</svg>

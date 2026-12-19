@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">DronCentinela</string>
+    <string name="api_base">https://droncentinela.zfcxengine.com</string>
+</resources>

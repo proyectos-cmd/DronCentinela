@@ -1,0 +1,18 @@
+{
+  "name": "ZFCX DronCentinela",
+  "short_name": "DronCentinela",
+  "id": "/",
+  "description": "Protección civil y táctica con domo radar 3D, motor estocástico en tiempo real y alertas de emergencia ante drones cercanos.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06080D",
+  "theme_color": "#06080D",
+  "lang": "es",
+  "categories": ["security", "safety", "utilities"],
+  "icons": [
+    { "src": "/assets/icon-droncentinela.jpg", "type": "image/jpeg", "sizes": "512x512", "purpose": "any maskable" },
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" }
+  ]
+}
